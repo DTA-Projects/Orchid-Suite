@@ -6,7 +6,7 @@ One Rainmeter 5 installer for Windows 11. Choose Home, Compact Home, Compact Wor
 
 ## Download and install
 
-1. Install [Rainmeter 5](https://www.rainmeter.net/). Leave **Force** off under the default zoom setting so individual skins can resize. [PowerToys](https://github.com/microsoft/PowerToys) is optional.
+1. Install [Rainmeter 5.0 or newer](https://www.rainmeter.net/changes-5.0/). Orchid Suite requires version 5.0 or later for editable settings fields and individual skin zoom. Leave **Force** off under the default zoom setting so individual skins can resize. [PowerToys](https://github.com/microsoft/PowerToys) is optional.
 2. Double-click the installer and click **Install** with the load option enabled. It opens Setup. For a manual installation, drag the single `OrchidSuite` folder inside the ZIP into `Documents\Rainmeter\Skins`, choose **Refresh all** and load **OrchidSuite > Setup > Setup.ini**. Avoid nesting the folder twice.
 3. Drag Setup fully onto the target display. Check its resolution and DPI. Select a layout, choose the taskbar mode and turn widgets on or off. Review the [Home helpers](#entertainment-setup) before enabling Mixer or Hardware.
 4. Click **Apply layout**, wait for the zoom and dashboard position to appear, then close Setup. Right-click a widget and choose **Orchid Suite setup** to change placement later. Reapply after changing Windows taskbar settings, scaling or monitors.
