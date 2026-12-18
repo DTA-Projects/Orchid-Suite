@@ -14,7 +14,8 @@ Choose one ZIP for your landscape display. Each archive contains one ready-to-co
 
 1. Install [Rainmeter 5](https://www.rainmeter.net/). [PowerToys](https://github.com/microsoft/PowerToys) is optional for window snapping.
 2. Open the downloaded ZIP in File Explorer. Drag the folder inside directly into `Documents\Rainmeter\Skins` or your custom Skins folder. If upgrading, back up your settings and move the previous copy out of Skins first.
-3. In Rainmeter, choose **Refresh all**. Expand the folder you copied and load the setup skin listed above. Follow the steps for your resolution below. Unload the other version before switching.
+3. For home editions, [review the PowerShell helpers](#entertainment-setup) before loading. If the hardware reader or mixer stays offline, follow the [Windows download checks](#troubleshoot-the-hardware-reader-and-mixer).
+4. In Rainmeter, choose **Refresh all**. Expand the folder you copied and load the setup skin listed above. Follow the steps for your resolution below. Unload the other version before switching.
 
 If the same folder name appears twice in the path, move the inner folder directly into Skins. For example, the 4K setup file should be at `Skins\SideStageOrchid4k\Layout2240\Setup.ini`.
 
@@ -106,6 +107,59 @@ The mixer and hardware panels launch local Windows PowerShell helpers. The mixer
 |---|---|---|---|
 | 1080p | [Mixer.ps1](SideStageOrchid/Mixer/Mixer.ps1) | [OrchidCore.cs](SideStageOrchid/Mixer/OrchidCore.cs) | [Sensors.ps1](SideStageOrchid/Hardware/Sensors.ps1) |
 | 4K | [Mixer.ps1](SideStageOrchid4k/Mixer/Mixer.ps1) | [OrchidCore.cs](SideStageOrchid4k/Mixer/OrchidCore.cs) | [Sensors.ps1](SideStageOrchid4k/Hardware/Sensors.ps1) |
+
+### Troubleshoot the hardware reader and mixer
+
+**1080p and 4K home editions only.** Skip this section if both widgets work. The Work edition uses neither helper.
+
+If **READER OFFLINE** or **NO FILE / RUN 1** persists for more than 10 seconds after loading, check whether Windows marked the extracted scripts as internet downloads. Under [RemoteSigned](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies/), that mark can block unsigned scripts. The messages alone do not prove a block.
+
+**1. Check the installed files.** Open Windows PowerShell 5.1 as your usual user. For 4K, change the folder name to `SideStageOrchid4k`. If you use a custom Skins directory, set `$root` to the full path of your installed edition.
+
+```powershell
+$root = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Rainmeter\Skins\SideStageOrchid'
+Get-ExecutionPolicy
+Get-ExecutionPolicy -List
+foreach ($file in 'Hardware\Sensors.ps1', 'Mixer\Mixer.ps1') {
+    Get-Item -LiteralPath (Join-Path $root $file) -Stream * |
+        Select-Object FileName, Stream
+}
+```
+
+If a file is missing, check the installation path and folder nesting first. If neither script has a `Zone.Identifier` stream, skip unblocking. If the effective policy is not `RemoteSigned`, check the policy with your administrator. Keep the existing execution policy in place.
+
+**2. Verify before unblocking.** Review the three source files linked above. If you trust them and found a download marker under `RemoteSigned`, run this in the same window. It checks all three SHA-256 hashes before removing the download mark from either script. The hashes apply to both current home ZIPs. If verification fails, stop and check the downloaded version and source.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $expected = @{
+        'Hardware\Sensors.ps1' = 'F064E066FE4C7538F4EF61B068000F32B2204CDFE3AA95B0A6B27E9E70D95B5C'
+        'Mixer\Mixer.ps1'      = '874E117DC3A3563D5053A25C9753721FD1E69BA44509B505A28B3C1B045AA2E9'
+        'Mixer\OrchidCore.cs'  = 'E3360A712D2A08D70E4D954CCE9BD844A458FEAE9C8420B61CCDA3B82370375C'
+    }
+    foreach ($file in $expected.Keys) {
+        $path = Join-Path $root $file
+        if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $expected[$file]) {
+            throw "Hash mismatch for $file. No files were unblocked."
+        }
+    }
+    Unblock-File -LiteralPath (Join-Path $root 'Hardware\Sensors.ps1')
+    Unblock-File -LiteralPath (Join-Path $root 'Mixer\Mixer.ps1')
+}
+```
+
+[Unblock-File](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file?view=powershell-5.1) targets just the two scripts here. You do not need to unblock the entire ZIP or bypass PowerShell policy.
+
+**3. Confirm recovery.** In Rainmeter, choose **Refresh all**. With both panels loaded, wait 10 seconds and run the following in the same window.
+
+```powershell
+Get-Item -LiteralPath (Join-Path $root 'Hardware\OrchidReadings.txt'),
+                      (Join-Path $root 'Mixer\Levels.txt') |
+    Select-Object Name, LastWriteTime
+```
+
+Both files should have recent timestamps. If either is missing or stale, check **Rainmeter > About > Log** for launch errors. If the hardware panel says **WAITING FOR AB**, the reader is running. Start MSI Afterburner and enable CPU and GPU usage and temperature monitoring.
 
 ### 1080p setup
 
