@@ -36,13 +36,32 @@ To use the grayscale palette, set `Theme=Dark`, save and choose **Refresh all**.
 | `City`, `Latitude`, `Longitude` | Enter a city label and decimal coordinates, then set `WeatherOff=0` to enable Fahrenheit weather. Weather starts off. When enabled, Open-Meteo receives those coordinates every 15 minutes. |
 | `DriveLetter` | A volume such as `C:` for storage and system readings |
 | `NFLTeams`, `CollegeTeams` | [ESPN codes](#choose-your-football-teams) separated by spaces. Both lists start empty. |
-| `HomeLabel1` through `HomeLabel6`, `HomeLink1` through `HomeLink6` | Home shortcut labels and destinations. Slot 4 uses Windows Explorer to open the ChatGPT app by default. |
+| `HomeLabel1` through `HomeLabel6`, `HomeLink1` through `HomeLink6` | Home shortcut labels and destinations. All six slots accept the same [destination types](#quick-links). |
 | `Label1` through `Label6`, `Link1` through `Link6` | Work shortcut labels and destinations |
 | `FocusMinutes` | Initial focus duration in whole minutes, 1 through 999 |
 | `MixerApp1`, `MixerApp2`, `MixerApp3` | Three distinct audio process names, such as `spotify`, `discord` and `firefox`. Omit paths. Use letters, digits, dots, underscores or hyphens. Master and Game are reserved. |
 | `GameApps`, `AutoDetectGames` | Comma-separated process names. Set automatic detection to `0` for listed games only or `1` to also detect full-screen games. |
 
 Use trusted shortcut destinations only. Keep personal settings outside the public repository. The same settings format works in all editions. Only the widgets you load use their corresponding options.
+
+### Quick links
+
+All six buttons in each edition work the same way. Right-click a widget, choose **Edit Orchid Suite settings**, and change the label and destination with the same number. Use `HomeLabel1` and `HomeLink1` through 6 for home, or `Label1` and `Link1` through 6 for Work. Save and **Refresh all**. The existing ChatGPT shortcut works in any slot.
+
+| Destination | Example setting |
+|---|---|
+| Website | `HomeLink1=https://github.com/` |
+| Desktop program | `HomeLink2=C:\Program Files\Mozilla Firefox\firefox.exe` |
+| Folder | `HomeLink3=C:\Windows` |
+| Registered URI | `HomeLink4=spotify:` |
+| Packaged Windows app | `HomeLink5=OpenAI.Codex_2p2nqsd0c76g0!App` |
+| Start menu shortcut | `HomeLink6=shell:AppsFolder\OpenAI.Codex_2p2nqsd0c76g0!App` |
+
+Use a full local or UNC path for a file, folder or Windows shortcut. Spaces are fine. Leave a destination blank to disable the button. For programs with command-line arguments, point to a trusted `.lnk` shortcut instead. Embedded double quotes, square brackets and control characters are rejected. Use URL encoding for literal brackets in web addresses.
+
+For Windows apps, run `Get-StartApps -Name "*ChatGPT*"` in PowerShell and substitute the name of your app. Paste the AppID directly for packaged IDs like `PackageFamily!App`. For other Start menu IDs, put `appid:` before the ID. Windows must have the app or URI handler installed.
+
+When updating just the shortcut buttons, copy both `@Resources\QuickLinks.lua` and your edition's `Football\QuickLinks1120.ini`, `Football\QuickLinks2240.ini` or `Desk\Desk.ini`. Keep your existing `Settings.inc` and refresh.
 
 ### Share a file across installations on one PC
 
@@ -156,7 +175,7 @@ These settings are unofficial and may be rewritten or ignored after an update. T
 Open [settings and themes](#settings-and-themes) to customize either home edition.
 
 - **Strips** — Use the arrows to cycle through network and uptime, focus timer, stopwatch, week calendar, quick links, log clocks, storage, trends and stereo levels. Select football in setup or under Rainmeter’s Football variants. To switch back, load `Network1120.ini` or `Network2240.ini`.
-- **Quick links** - The ChatGPT button launches the Windows ChatGPT desktop app. If your installation uses a different app ID, run `Get-StartApps -Name ChatGPT` in PowerShell and replace the ID after `shell:AppsFolder\` in `HomeLink4`.
+- **Quick links** - [Set any button](#quick-links) to a website, folder, application or registered URI.
 - **Football** - [Choose your teams](#choose-your-football-teams) before using the ticker. Both lists start empty.
 - **Music** — Spotify and YouTube can both supply the current Windows media session. The 48-band visualizer follows system output. If artwork is missing, check that the app exposes playback controls to Windows.
 - **Mixer** — Click a channel label to mute, scroll to adjust, or drag its slider. Discord may show IDLE until it has an audio session. Focus a fullscreen or borderless game while it plays audio for automatic detection. Use `GameApps` in settings for manual matching.
