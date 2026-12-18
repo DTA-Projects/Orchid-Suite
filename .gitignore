@@ -1,0 +1,15 @@
+Thumbs.db
+Desktop.ini
+.DS_Store
+**/DownloadFile/
+**/OrchidReadings.txt
+**/Levels.txt
+**/Request.txt
+**/ListedOnly.txt
+*.log
+*.bak
+*.zip
+*.xpi
+!downloads/SideStageOrchid.zip
+!downloads/SideStageOrchid4k.zip
+!downloads/SideStageOrchidWork.zip
