@@ -3,3 +3,6 @@
 *.ps1 -text
 *.cs -text
 *.txt -text
+*.inc -text
+*.rmskin binary
+*.zip binary

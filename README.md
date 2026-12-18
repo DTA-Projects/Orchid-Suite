@@ -4,20 +4,19 @@ Orchid Suite is a Windows 11 dashboard for Rainmeter 5. Choose a home layout for
 
 ## Download and install
 
-Choose one ZIP for your landscape display. Each archive contains one ready-to-copy skin folder.
+Install [Rainmeter 5](https://www.rainmeter.net/). [PowerToys](https://github.com/microsoft/PowerToys) is optional for window snapping. **Already using Orchid Suite?** [Read the upgrade steps](#upgrade-from-earlier-versions) before installing.
 
-| Download | Folder inside the ZIP | Setup skin |
-|---|---|---|
-| [1080p (1920 x 1080)](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchid.zip) | [SideStageOrchid](SideStageOrchid) | `Layout1120\Setup.ini` |
-| [4K (3840 x 2160)](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchid4k.zip) | [SideStageOrchid4k](SideStageOrchid4k) | `Layout2240\Setup.ini` |
-| [Work (4K at 150%)](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchidWork.zip) | [SideStageOrchidWork](SideStageOrchidWork) | `Setup\Setup.ini` |
+| Edition | Rainmeter installer | Manual download | Skin folder |
+|---|---|---|---|
+| Home 1080p (1920 x 1080) | [Install .rmskin](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchid.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchid.zip) | [SideStageOrchid](SideStageOrchid) |
+| Home 4K (3840 x 2160) | [Install .rmskin](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchid4k.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchid4k.zip) | [SideStageOrchid4k](SideStageOrchid4k) |
+| Work 4K (150% scaling) | [Install .rmskin](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchidWork.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/SideStageOrchidWork.zip) | [SideStageOrchidWork](SideStageOrchidWork) |
 
-1. Install [Rainmeter 5](https://www.rainmeter.net/). [PowerToys](https://github.com/microsoft/PowerToys) is optional for window snapping.
-2. Open the downloaded ZIP in File Explorer. Drag the folder inside directly into `Documents\Rainmeter\Skins` or your custom Skins folder. If upgrading, back up your settings and move the previous copy out of Skins first.
-3. For home editions, [review the PowerShell helpers](#entertainment-setup) before loading. If the hardware reader or mixer stays offline, follow the [Windows download checks](#troubleshoot-the-hardware-reader-and-mixer).
-4. In Rainmeter, choose **Refresh all**. Expand the folder you copied and load the setup skin listed above. Follow the steps for your resolution below. Unload the other version before switching.
+1. Choose one edition. For Home, [review the PowerShell helpers](#entertainment-setup) before loading widgets.
+2. Double-click the downloaded `.rmskin`, leave the included skin and load option selected, then click **Install**. Only the setup panel opens automatically.
+3. Follow the [1080p](#1080p-setup), [4K](#4k-setup) or [Work](#work-setup) instructions below. If setup is already open, skip loading it again. If a Home reader stays offline, see [Windows download checks](#troubleshoot-the-hardware-reader-and-mixer).
 
-If the same folder name appears twice in the path, move the inner folder directly into Skins. For example, the 4K setup file should be at `Skins\SideStageOrchid4k\Layout2240\Setup.ini`.
+**Manual ZIP install.** Drag the single folder inside the ZIP into `Documents\Rainmeter\Skins` or your custom Skins folder. Choose **Refresh all** in Rainmeter, expand your edition and load **Setup > Setup.ini**. Check for accidental nesting. The 1080p setup path ends in `Skins\SideStageOrchid\Setup\Setup.ini`.
 
 ## Settings and themes
 
@@ -47,16 +46,7 @@ Use trusted shortcut destinations only. Keep personal settings outside the publi
 
 ### Show or hide tooltips
 
-Tooltips are **on by default**. To hide them across all Orchid Suite widgets using the same settings file, right-click a widget, choose **Edit Orchid Suite settings**, and change `ToolTipHidden=0` to `ToolTipHidden=1` under `[Rainmeter]`. Save and choose **Refresh all**. This also hides Quick Links destinations and both strip rows' hover hints. Buttons still work as usual.
-
-If your existing settings file has no `[Rainmeter]` section, append these lines after `@IncludeColors` to hide tooltips. If the section already exists, edit its value there.
-
-```ini
-[Rainmeter]
-ToolTipHidden=1
-```
-
-Set the value back to `0` to show tooltips. Editions with separate settings files can use different values.
+Tooltips are on by default. In the active settings file under `[Variables]`, set `HideTooltips=1` to hide them or `HideTooltips=0` to show them. Leave `ToolTipHidden=#HideTooltips#` under `[Rainmeter]` unchanged. Save and choose **Refresh all**. Both strips and all other widgets using this file follow the same preference.
 
 ### Quick links
 
@@ -75,7 +65,7 @@ Use a full local or UNC path for a file, folder or Windows shortcut. Spaces are 
 
 For Windows apps, run `Get-StartApps -Name "*ChatGPT*"` in PowerShell and substitute the name of your app. Paste the AppID directly for packaged IDs like `PackageFamily!App`. For other Start menu IDs, put `appid:` before the ID. Windows must have the app or URI handler installed.
 
-When updating just the shortcut buttons, copy both `@Resources\QuickLinks.lua` and your edition's `Strips\QuickLinks1120.ini`, `Strips\QuickLinks2240.ini` or `Desk\Desk.ini`. Keep your existing `Settings.inc` and refresh.
+When updating just the shortcut buttons, copy both `@Resources\QuickLinks.lua` and your edition's `Strips\QuickLinks.ini` or `Desk\Desk.ini`. Keep your existing `Settings.inc` and refresh.
 
 ### Share a file across installations on one PC
 
@@ -83,7 +73,12 @@ Each download works on its own. To share settings, copy one complete `Settings.i
 
 ### Upgrade from earlier versions
 
-Back up your installed folder. Install the new folder and transfer your choices into the new settings template. Keep the theme include line in the Variables section. Copy any old football codes, weather coordinates and shortcut values. Convert lines from `Mixer\Games.txt` to a comma-separated `GameApps` value. If you used `ListedOnly.txt`, set `AutoDetectGames=0`. The new mixer reads these settings directly. For existing Work installs, transfer the values from your old settings file into the new template. Reapply the shared path in `Source.inc` after replacing an edition.
+1. Back up your installed edition outside Skins. Include any shared settings file and custom themes. Unload the old widgets, including both strip rows. Keep the existing folder in place for the installer.
+2. **One-time tooltip migration.** If you previously set `ToolTipHidden=1` under `[Rainmeter]`, add `HideTooltips=1` just below `Theme` under `[Variables]` before installing. The installer only carries over matching variable names.
+3. Run the same edition's `.rmskin` with **Backup skins** enabled (the default). Rainmeter transfers matching variables from `@Resources\Settings.inc` and `@Resources\Source.inc`, including your shared settings path. New keys keep their defaults. Custom files, comments and keys outside `[Variables]` are not migrated. Restore custom themes from your backup. If using a shared file, add new options there manually.
+4. Open **Setup > Setup.ini**, load the widgets you want and select your strips again. The old numbered names are gone. Check your settings before deleting any backups.
+
+**ZIP upgrades** do not merge settings. Back up the old folder, move it out of Skins and install the fresh ZIP. Copy your choices into the new template and restore any custom `SuiteSettings` path. Avoid overlaying folders, which leaves duplicate variants. For older mixer installs, convert `Mixer\Games.txt` to comma-separated `GameApps` and set `AutoDetectGames=0` if you used `ListedOnly.txt`.
 
 ## Work setup
 
@@ -176,12 +171,12 @@ Both files should have recent timestamps. If either is missing or stale, check *
 
 ### 1080p setup
 
-At 100% Windows scaling, load **SideStageOrchid → Layout1120 → Setup.ini** and click **Load all widgets with Network** once. If the target display begins at desktop coordinates (1920, 0), click **Align right display**. Otherwise drag the panels into place using the table below. Close setup.
+At 100% Windows scaling, load **SideStageOrchid → Setup → Setup.ini** and click **Load all widgets with Network** once. If the target display begins at desktop coordinates (1920, 0), click **Align right display**. Otherwise drag the panels into place using the table below. Close setup.
 
 ### 4K setup
 
-1. Load **SideStageOrchid4k → Layout2240 → Setup.ini**. Drag the setup panel fully onto the intended 4K monitor. Wait for its display number to update.
-2. Click **Load all widgets with Network** once. To use a subset, load only those skins in Manage instead. For local time, UTC and Unix time, choose **Strips → LogClocks2240.ini**.
+1. Load **SideStageOrchid4k → Setup → Setup.ini**. Drag the setup panel fully onto the intended 4K monitor. Wait for its display number to update.
+2. Click **Load all widgets with Network** once. To use a subset, load only those skins in Manage instead. For local time, UTC and Unix time, choose **Strips → LogClocks.ini**.
 3. Click **Align loaded widgets on this display**, then **Close setup**. Alignment uses the monitor containing setup, so it can be left, right, above or below the primary display. Run alignment again after changing the display arrangement or scaling.
 
 The 4K skins use double the original dimensions. Alignment uses Rainmeter 5 [display variables](https://docs.rainmeter.net/manual/variables/built-in-variables/) and [per-skin zoom](https://docs.rainmeter.net/manual/bangs/#SetZoomFactor) to compensate for Windows scaling. Allow individual skin zoom. At fractional scaling, rounding can leave small seams. Use 100% scaling and 100% skin zoom as the reference layout. If alignment is unavailable, position the panels manually using the table.
@@ -190,8 +185,8 @@ The 4K skins use double the original dimensions. Alignment uses Rainmeter 5 [dis
 
 Both home editions use **Strips** for the main row. **Strips > Extra** is a second, optional row. Setup loads and aligns only the main row, so your existing window layout still works with one strip.
 
-1. In Rainmeter Manage, expand your edition and open **Strips**. Choose a main widget, such as Football1120.ini for 1080p.
-2. Expand **Strips > Extra**, pick a second widget such as QuickLinks1120.ini and click **Load**. For 4K use the files ending in 2240.ini.
+1. In Rainmeter Manage, expand your edition and open **Strips**. Choose a main widget, such as Football.ini for 1080p.
+2. Expand **Strips > Extra**, pick a second widget such as QuickLinks.ini and click **Load**. Both editions use the same filenames.
 3. Drag the extra strip above the main strip or into any free space. To remove it, unload the Extra variant. Each row remembers its own position when **Save position** is enabled.
 
 Each row has ten choices. The arrows cycle through Network, Focus, Stopwatch, Week, Quick Links, Log Clocks, Storage, Trends and Stereo within that row. Select Football from Manage for either row. To leave Football, load a different variant in the same folder. Both rows share settings and themes.
@@ -205,7 +200,7 @@ To stack two strips without covering a window, change only the left FancyZones w
 
 ### Upgrade from the old Football folder
 
-Unload the old Football variant. Move the old Football folder outside the installed skin, then copy the complete Strips folder and matching Layout1120 or Layout2240 folder from the new edition. Keep your existing settings and resources. Choose **Refresh all**, load the desired main strip and run alignment again. The ticker files still use Football in their names. The Work edition is unchanged.
+Follow the [upgrade steps](#upgrade-from-earlier-versions) and choose **Strips > Football.ini**. The old Football folder is no longer needed.
 
 ## Window layout
 
@@ -295,6 +290,17 @@ For a temporary test, open `about:debugging#/runtime/this-firefox`, choose **Loa
 ## Remove
 
 Unload the skins in Rainmeter, then remove the installed `SideStageOrchid` or `SideStageOrchid4k` folder. The Firefox theme and FancyZones layout are managed separately.
+
+## Add screenshots
+
+1. Use public defaults and a clean desktop. Close personal apps, hide notifications, clear notes and avoid visible locations, teams, private links, accounts or workplace data. Use sample content for Work.
+2. Choose a theme, refresh and close Setup. Press **Win + Shift + S**, select just the dashboard and save a PNG. Use the same crop for each theme. Review the image at full size.
+3. On GitHub choose **Add file > Upload files**. Drag in a folder named `screenshots` containing `home-orchid.png`, `home-dark.png`, `home-glacier.png`, `home-ember.png`, `home-4k.png` or `work-4k.png`. Review the upload and commit.
+4. Edit this README and insert a line for each uploaded image below the introduction. For example, use `![Home dashboard in the Dark theme](screenshots/home-dark.png)`. Match capitalization exactly. Preview before committing.
+
+## Rebuild downloads
+
+From a clean Git checkout, review and commit the public skin sources first. Run `python tools/package.py` with Python 3.9+ and Git. The builder reads the three edition folders from `HEAD`, excluding uncommitted changes. Review all six files in `downloads` before publishing.
 
 ## License
 
