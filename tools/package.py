@@ -5,12 +5,8 @@ import struct
 import subprocess
 import zipfile
 
-EDITIONS = {
-    "SideStageOrchid": "Home 1080p",
-    "SideStageOrchid4k": "Home 4K",
-    "SideStageOrchidWork": "Work 4K",
-}
-VERSION = "1.4"
+FOLDER = "OrchidSuite"
+VERSION = "2.0"
 
 
 def archive(files):
@@ -30,7 +26,7 @@ def build(folder, files):
             raise ValueError(f"Missing {name}")
     options = [
         "[rmskin]",
-        "Name=Orchid Suite - " + EDITIONS[folder],
+        "Name=Orchid Suite",
         "Author=DTA-Projects",
         "Version=" + VERSION,
         "MinimumRainmeter=5.0",
@@ -52,17 +48,17 @@ def main():
     output = root / "downloads"
     output.mkdir(exist_ok=True)
     source = subprocess.check_output(
-        ["git", "archive", "--format=zip", "HEAD", *EDITIONS], cwd=root
+        ["git", "archive", "--format=zip", "HEAD", FOLDER], cwd=root
     )
     with zipfile.ZipFile(io.BytesIO(source)) as repo:
-        for folder in EDITIONS:
-            files = {
-                name: repo.read(name) for name in repo.namelist()
-                if name.startswith(folder + "/") and not name.endswith("/")
-            }
-            for name, data in build(folder, files).items():
-                (output / name).write_bytes(data)
-                print(name)
+        folder = FOLDER
+        files = {
+            name: repo.read(name) for name in repo.namelist()
+            if name.startswith(folder + "/") and not name.endswith("/")
+        }
+        for name, data in build(folder, files).items():
+            (output / name).write_bytes(data)
+            print(name)
 
 
 if __name__ == "__main__":
