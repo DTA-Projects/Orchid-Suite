@@ -64,4 +64,22 @@ for name,ids in pairs({CompactHome={1,2,3,5},CompactWork={7,9}}) do
         end
     end
 end
+-- Compact layouts retain native size on roomy displays. Smaller screens and
+-- manual size reductions still scale down, independently of Windows DPI.
+local all={true,true,true,true,true,false,true,true,true,true}
+local function check(name,w,h,dpi,size,zoom,x,y,id,bar)
+    local points,p,top=geometry(name,'Auto','Auto',size,dpi,w,h,0,0,w,h-(bar or 0),all)
+    assert(p==zoom and points[id][1]==x and top==y,name..' unexpected scale or position')
+end
+check('CompactHome',1920,1080,1,100,100,400,760,5)
+check('CompactWork',1920,1080,1,100,100,320,840,7)
+check('CompactHome',1920,1080,1,60,60,624,888,5)
+check('CompactWork',1920,1080,1,75,75,480,900,7)
+check('CompactHome',1366,768,1,100,100,123,400,5,48)
+check('CompactWork',1366,768,1,100,100,43,480,7,48)
+check('CompactHome',2560,1440,1.5,100,100,720,1120,5)
+check('CompactWork',2560,1440,1.5,100,100,640,1200,7)
+check('CompactWork',1024,576,1,100,80,0,384,7)
+check('Home',3840,2160,1,100,200,0,1520,5)
+check('Work',3840,2160,1,100,150,0,1800,7)
 print('Layout checks passed')

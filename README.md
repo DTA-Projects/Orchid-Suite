@@ -30,7 +30,11 @@ Each Apply replaces the active OrchidSuite dashboard on one monitor. It unloads 
 
 These choices only position widgets. To change Windows itself, open **Settings > Personalization > Taskbar > Taskbar behaviors**. Setup saves `TaskbarMode=Auto`, `Reserve` or `Full` in `@Resources\Settings.inc`.
 
-Leave **Resolution** on Auto for the detected monitor. Click or scroll to cap the layout at a smaller physical resolution. **Widget size** adjusts from 50% to 100% of that fit. Neither control changes Windows resolution. Rainmeter uses [logical display coordinates](https://docs.rainmeter.net/manual/variables/built-in-variables/) and [skin zoom](https://docs.rainmeter.net/manual/arranging-skins/) in whole percentages. At fractional sizes a small centered margin or pixel seam is possible. If Setup or Settings is too tall, reduce that skin's zoom from its context menu.
+Leave **Resolution** on Auto for the detected monitor. Click or scroll to cap the layout at a smaller physical resolution. **Widget size** adjusts from 50% to 100% of the fitted size. Compact Home and Compact Work cap automatic zoom at 100% before applying this setting. They shrink on smaller screens and stay centered at the bottom. Windows DPI scaling still applies. Full Home and Work continue to scale up.
+
+On a 1920 x 1080 display at 100% DPI with no taskbar, the default Compact Home dashboard is 1120 x 320 at (400, 760). Compact Work is 1280 x 240 at (320, 840). If you reduced Widget size to compensate for oversized panels in 2.1, set it back to 100% and click **Apply layout**.
+
+Neither control changes Windows resolution. Rainmeter uses [logical display coordinates](https://docs.rainmeter.net/manual/variables/built-in-variables/) and [skin zoom](https://docs.rainmeter.net/manual/arranging-skins/) in whole percentages. At fractional sizes a small centered margin or pixel seam is possible. If Setup or Settings is too tall, reduce that skin's zoom from its context menu.
 
 The window tables below are full-screen examples. For a bottom taskbar, subtract the reserved height from window heights and widget Y positions in the same units. For example, a 48 px taskbar on 1080p at 100% moves the Home strip from Y 760 to 712. The two app zones become 1120 x 712 and 800 x 852. Setup reports the highest widget's Y in logical pixels. FancyZones remains manual.
 

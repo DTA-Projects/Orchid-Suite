@@ -166,6 +166,8 @@ function geometry(name,mode,resolution,size,dpi,w,h,wx,wy,ww,wh,flags)
     local width,height=frame[1],frame[2]
     local viewW,viewH=resolution:match('^(%d+)x(%d+)$')
     local fit=math.min((right-x)/width,h/height)
+    -- Compact layouts can shrink to fit. Cap before applying the user's size.
+    if name=='CompactHome' or name=='CompactWork' then fit=math.min(fit,1) end
     if viewW then fit=math.min(fit,tonumber(viewW)/dpi/width,tonumber(viewH)/dpi/height) end
     local coords={}
     local depth=0
