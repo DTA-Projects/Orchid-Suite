@@ -1,6 +1,6 @@
 # Orchid Suite
 
-One Rainmeter 5 installer for Windows 11. Choose Home, Compact or Work in Setup and place the dashboard on one landscape monitor. All layouts use the same themes and settings file.
+One Rainmeter 5 installer for Windows 11. Choose Home, Compact Home, Compact Work or Work in Setup and place the dashboard on one landscape monitor. All layouts use the same themes and settings file.
 
 [**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
 
@@ -14,10 +14,11 @@ One Rainmeter 5 installer for Windows 11. Choose Home, Compact or Work in Setup 
 | Layout | Best fit | Default widgets |
 |---|---|---|
 | Home | Media and chat, including 1080p and 4K | Music, Mixer, Hardware, Clock/Weather and one strip. A second strip is optional. |
-| Compact | Small laptops such as 1366 x 768 | Clock/Weather and Desk with the Work links, calendar and scratchpad |
+| Compact Home | Laptop media controls | Quick Links from Home links, Hardware, Music and Mixer |
+| Compact Work | Laptop reference tools | Clock/Weather and Desk with the Work links, calendar and scratchpad |
 | Work | Wide dashboard below three windows | Clock, Time, Desk and System |
 
-Each Apply replaces the active OrchidSuite dashboard on one monitor. It unloads unselected OrchidSuite panels. Other suites stay open. Compact and Work share Clock and Desk switches. Disabled widgets can leave empty slots. The universal package includes the Home helpers even for Work, but only loading Hardware or Mixer starts them.
+Each Apply replaces the active OrchidSuite dashboard on one monitor. It unloads unselected OrchidSuite panels. Other suites stay open. Each layout remembers its own widget switches. Taskbar mode, resolution and widget size are shared. Compact Home, Compact Work and Work show a schematic preview with disabled widgets dimmed. Compact layouts center a single remaining bottom panel. Home and Work can leave empty slots. The universal package includes the Home helpers even for Work, but only loading Hardware or Mixer starts them.
 
 ### Taskbar and sizing
 
@@ -99,6 +100,8 @@ When updating just the shortcut buttons, copy both `@Resources\QuickLinks.lua` a
 
 **From SideStageOrchid, SideStageOrchid4k or SideStageOrchidWork.** Back up the old folder outside Skins and unload its widgets. The new root is `OrchidSuite`, so Rainmeter cannot transfer your old values automatically. Install the new package, open **Settings dashboard > Open config** and copy matching personal values from your old `@Resources\Settings.inc` into the new template. Leave the new layout keys and theme include in place. If you had `ToolTipHidden=1` under `[Rainmeter]`, set `HideTooltips=1` under `[Variables]`. Save, refresh and apply your layout. Keep the [previous installers](https://github.com/DTA-Projects/Orchid-Suite/tree/cbbd0452328e86cd52a019011f4518cba74b0f93/downloads) for rollback if needed.
 
+**Updating from 2.0.** Back up your settings, then run the new installer with **Backup skins** enabled. The old Compact choice opens as Compact Work and initially inherits your existing Clock and Desk choices. Click **Apply layout** to save these independently. Compact Home always uses the Home shortcuts, leaving both full Home strip choices intact. Review the [Home helpers](#entertainment-setup) before applying Compact Home, or disable Hardware and Mixer to skip them.
+
 **Future OrchidSuite upgrades.** Back up local files and leave the installed folder in place. Use the installer with **Backup skins** enabled to transfer matching variables in `@Resources\Settings.inc` and `@Resources\Source.inc`. New options retain their defaults. Restore custom theme files separately. Manual ZIP installs require merging your settings by hand. Keep private settings out of Git.
 
 ## Work setup
@@ -128,7 +131,7 @@ Mixer and Hardware launch local Windows PowerShell helpers. Mixer compiles the C
 
 ### Troubleshoot the hardware reader and mixer
 
-Skip this section if both widgets work or you only use Work or Compact.
+Skip this section if both widgets work or you only use Work or Compact Work.
 
 If **READER OFFLINE** or **NO FILE / RUN 1** persists for more than 10 seconds after loading, check whether Windows marked the extracted scripts as internet downloads. Under [RemoteSigned](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies/), that mark can block unsigned scripts. The messages alone do not prove a block.
 
@@ -285,12 +288,14 @@ Back up settings, unload OrchidSuite skins in Rainmeter and remove the installed
 
 1. Use public defaults and a clean desktop. Close personal apps, hide notifications, clear notes and avoid visible locations, teams, private links, accounts or workplace data. Use sample content for Work.
 2. Choose a theme, refresh and close Setup. Press **Win + Shift + S**, select just the dashboard and save a PNG. Use the same crop for each theme. Review the image at full size.
-3. On GitHub choose **Add file > Upload files**. Drag in a folder named `screenshots` containing `home-orchid.png`, `home-dark.png`, `home-glacier.png`, `home-ember.png`, `home-4k.png` `compact.png` or `work-4k.png`. Review the upload and commit.
+3. On GitHub choose **Add file > Upload files**. Drag in a folder named `screenshots` containing `home-orchid.png`, `home-dark.png`, `home-glacier.png`, `home-ember.png`, `home-4k.png` `compact-home.png`, `compact-work.png` or `work-4k.png`. Review the upload and commit.
 4. Edit this README and insert a line for each uploaded image below the introduction. For example, use `![Home dashboard in the Dark theme](screenshots/home-dark.png)`. Match capitalization exactly. Preview before committing.
 
 ## Rebuild downloads
 
 From a clean Git checkout, review and commit the public skin sources first. Run `python tools/package.py` with Python 3.9+ and Git. The builder reads the OrchidSuite folder from `HEAD`, excluding uncommitted changes. Review both files in `downloads` before publishing.
+
+Run `python tests/test_downloads.py` to check package contents and control spacing. With a Lua interpreter, run `lua tests/layout.lua` to check profile migration, widget selection and placement.
 
 ## License
 

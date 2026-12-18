@@ -1,17 +1,26 @@
 -- Layout in monitor-local logical pixels. Rainmeter applies Windows DPI once.
 local root='OrchidSuite\\'
-local profiles={'Home','Compact','Work'}
+local profiles={'Home','CompactHome','CompactWork','Work'}
+local titles={'Home','Compact Home','Compact Work','Work'}
+local compactKeys={
+    CompactHome={[5]='CompactLinks',[3]='CompactHardware',[1]='CompactMusic',[2]='CompactMixer'},
+    CompactWork={[7]='CompactClock',[9]='CompactDesk'}
+}
 local modes={'Auto','Reserve','Full'}
 local limits={'Auto','1280x720','1366x768','1920x1080','2560x1440','3840x2160'}
 local strips={'Network','Football','QuickLinks','LogClocks','Focus','Stopwatch','Week','Storage','Trends','Stereo'}
 local sizes={100,95,90,85,80,75,70,65,60,55,50}
 local panels={'Music','Mixer','Hardware','ClockWeather','Strips','Strips\\Extra','Work\\Clock','Work\\Time','Work\\Desk','Work\\System'}
 local labels={'Music','Mixer','Hardware','Clock + weather','Main strip','Extra strip','Clock + weather','Time','Desk','System'}
-local sets={Home={1,2,3,4,5,6},Compact={7,9},Work={7,8,9,10}}
-local dimensions={Home={1920,1080},Compact={1280,720},Work={2560,1440}}
+local sets={Home={1,2,3,4,5,6},CompactHome={5,3,1,2},CompactWork={7,9},Work={7,8,9,10}}
+local dimensions={Home={1920,1080},CompactHome={1120,630},CompactWork={1280,720},Work={2560,1440}}
 local choices={TaskbarMode=modes,LayoutResolution=limits,WidgetSize=sizes,MainStrip=strips,ExtraStrip=strips}
 local prefs,enabled={},{}
 local pending
+local compactFlags={CompactHome={},CompactWork={}}
+local function flags()
+    return compactFlags[prefs.LayoutProfile] or enabled
+end
 
 local function read(list,value,default)
     for _,item in ipairs(list) do if tostring(item)==value then return item end end
@@ -22,8 +31,16 @@ function Initialize()
     for key,list in pairs(choices) do
         prefs[key]=read(list,SKIN:GetVariable(key,''),key=='ExtraStrip' and 'QuickLinks' or list[1])
     end
-    prefs.LayoutProfile=read(profiles,SKIN:GetVariable('LayoutProfile',''),'Home')
+    local saved=SKIN:GetVariable('LayoutProfile','')
+    prefs.LayoutProfile=read(profiles,saved=='Compact' and 'CompactWork' or saved,'Home')
     for i=1,#panels do enabled[i]=SKIN:GetVariable('Panel'..i,i==6 and '0' or '1')=='1' end
+    for profile,keys in pairs(compactKeys) do
+        for i,key in pairs(keys) do
+            local value=SKIN:GetVariable(key,'Inherit')
+            if value=='Inherit' then compactFlags[profile][i]=enabled[i]
+            else compactFlags[profile][i]=value=='1' end
+        end
+    end
 end
 
 local function paint(id,key,value)
@@ -42,9 +59,35 @@ local function button(id,label,on)
     paint(id,'SolidColor',SKIN:GetVariable(on and 'SuiteHover' or 'SuiteButton'))
 end
 
+-- Read-only preview. Show disabled slots dimmed so their position is clear.
+local previews={
+    CompactHome={{5,22,349,652,'Quick Links'},{3,22,373,652,'Hardware'},
+                 {1,22,397,361,'Music'},{2,387,397,287,'Mixer'}},
+    CompactWork={{7,22,379,263,'Clock + weather'},{9,289,379,385,'Desk'}},
+    Work={{7,22,379,130,'Clock'},{8,156,379,190,'Time'},
+          {9,350,379,190,'Desk'},{10,544,379,130,'System'}}
+}
+local function preview(name,active)
+    for slot=1,4 do
+        local id='Preview'..slot
+        local cell=previews[name] and previews[name][slot]
+        if cell then
+            local on=active[cell[1]]
+            paint(id,'X',cell[2]+math.floor(cell[4]/2))
+            paint(id,'Y',cell[3])
+            paint(id,'W',cell[4])
+            paint(id,'H',name=='CompactHome' and 21 or 48)
+            paint(id,'Text',cell[5]..(on and '' or ' (off)'))
+            paint(id,'FontColor',SKIN:GetVariable(on and 'SuiteText' or 'SuiteDim'))
+            paint(id,'SolidColor',SKIN:GetVariable(on and 'SuiteHover' or 'SuiteInset'))
+            SKIN:Bang('!ShowMeter',id)
+        else SKIN:Bang('!HideMeter',id) end
+    end
+end
+
 function render()
     local name=prefs.LayoutProfile
-    for i,p in ipairs(profiles) do button('Profile'..i,p,p==name) end
+    for i,p in ipairs(profiles) do button('Profile'..i,titles[i],p==name) end
     for i,m in ipairs(modes) do button('Mode'..i,({'Auto','Reserve space','Full display'})[i],prefs.TaskbarMode==m) end
     paint('ModeHelp','Text',({
         Auto='Uses the Windows work area on this monitor, including any reserved edges.',
@@ -53,23 +96,31 @@ function render()
     })[prefs.TaskbarMode])
     paint('Resolution','Text','Resolution   /   '..prefs.LayoutResolution)
     paint('Size','Text','Widget size   /   '..prefs.WidgetSize..'%')
+    local active=flags()
     for slot=1,6 do
         local id='Slot'..slot
         local i=sets[name][slot]
         if i then
             SKIN:Bang('!ShowMeter',id)
-            button(id,(enabled[i] and '+   ' or '-   ')..labels[i],enabled[i])
+            local cols=name=='Home' and 3 or #sets[name]
+            local width=660/cols-8
+            paint(id,'W',width)
+            paint(id,'X',22+(slot-1)%cols*(width+8)+math.floor(width/2))
+            paint(id,'Y',315+math.floor((slot-1)/cols)*41)
+            local label=name=='CompactHome' and i==5 and 'Quick Links' or labels[i]
+            button(id,(active[i] and '+   ' or '-   ')..label,active[i])
         else SKIN:Bang('!HideMeter',id) end
     end
     for _,id in ipairs({'MainStrip','ExtraStrip'}) do
         SKIN:Bang(name=='Home' and '!ShowMeter' or '!HideMeter',id)
         paint(id,'Text',(id=='MainStrip' and 'Main' or 'Extra')..'   /   '..prefs[id])
     end
-    if name=='Home' then
+    preview(name,active)
+    if name=='Home' or name=='CompactHome' then
         status('Mixer and Hardware run local PowerShell helpers. Review them before applying.')
-    elseif name=='Compact' then
-        status('Laptop layout with weather and Desk. Desk uses the Work links tab.')
-    else status('Four panels for a wide display. Work runs without PowerShell helpers.') end
+    elseif name=='CompactWork' then
+        status('Desk uses Work links. Clock and Desk need no PowerShell helpers.')
+    else status('Work uses the Work links tab and runs without PowerShell helpers.') end
 end
 
 function selectProfile(i)
@@ -96,7 +147,8 @@ end
 function toggle(slot)
     if pending then return end
     local i=sets[prefs.LayoutProfile][slot]
-    if i then enabled[i]=not enabled[i] end
+    local active=flags()
+    if i then active[i]=not active[i] end
     render()
 end
 
@@ -131,9 +183,15 @@ function geometry(name,mode,resolution,size,dpi,w,h,wx,wy,ww,wh,flags)
         for _,i in ipairs({3,5,6}) do
             if flags[i] then row=row+50 add(i,0,row) end
         end
-    elseif name=='Compact' then
-        add(7,0,240)
-        add(9,520,240)
+    elseif name=='CompactHome' then
+        local row=(flags[1] or flags[2]) and 220 or 0
+        add(1,flags[2] and 0 or 248,220)
+        add(2,flags[1] and 624 or 312,220)
+        if flags[3] then row=row+50 add(3,0,row) end
+        add(5,0,row+50)
+    elseif name=='CompactWork' then
+        add(7,flags[9] and 0 or 380,240)
+        add(9,flags[7] and 520 or 260,240)
     else
         add(7,0,240)
         add(8,520,240)
@@ -157,15 +215,21 @@ function apply(display,device,dpi,w,h,x,y,wx,wy,ww,wh)
     if pending then return end
     if display<1 or device<1 then status('Move Setup fully onto the target monitor and retry.') return end
     local coords,percent,top=geometry(prefs.LayoutProfile,prefs.TaskbarMode,prefs.LayoutResolution,
-        prefs.WidgetSize,dpi,w,h,wx-x,wy-y,ww,wh,enabled)
+        prefs.WidgetSize,dpi,w,h,wx-x,wy-y,ww,wh,flags())
     if not coords then status('Select at least one widget and check your display size.') return end
     local path=SKIN:GetVariable('SuiteSettings')
     for k,v in pairs(prefs) do SKIN:Bang('!WriteKeyValue','Variables',k,tostring(v),path) end
+    for profile,keys in pairs(compactKeys) do
+        for i,key in pairs(keys) do
+            SKIN:Bang('!WriteKeyValue','Variables',key,compactFlags[profile][i] and '1' or '0',path)
+        end
+    end
     for i,folder in ipairs(panels) do
         SKIN:Bang('!WriteKeyValue','Variables','Panel'..i,enabled[i] and '1' or '0',path)
         if coords[i] then
             local file=folder:match('[^\\]+$')
-            if i==5 then file=prefs.MainStrip elseif i==6 then file=prefs.ExtraStrip end
+            if i==5 then file=prefs.LayoutProfile=='CompactHome' and 'QuickLinks' or prefs.MainStrip
+            elseif i==6 then file=prefs.ExtraStrip end
             SKIN:Bang('!ActivateConfig',root..folder,file..'.ini')
         else SKIN:Bang('!DeactivateConfig',root..folder) end
     end
