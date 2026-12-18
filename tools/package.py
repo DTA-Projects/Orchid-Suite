@@ -10,7 +10,7 @@ EDITIONS = {
     "SideStageOrchid4k": "Home 4K",
     "SideStageOrchidWork": "Work 4K",
 }
-VERSION = "1.3"
+VERSION = "1.4"
 
 
 def archive(files):

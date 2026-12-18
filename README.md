@@ -20,7 +20,20 @@ Install [Rainmeter 5](https://www.rainmeter.net/). [PowerToys](https://github.co
 
 ## Settings and themes
 
-Open setup and click **Edit settings**, or right-click any widget and choose **Edit Orchid Suite settings**. Save your changes in Notepad, then choose **Refresh all** in Rainmeter. The active file is `@Resources\Settings.inc` inside the installed edition by default.
+### Settings dashboard
+
+Click **Settings dashboard** in Setup, right-click a widget and select **Orchid Suite dashboard**, or load **Settings > Settings.ini** in Rainmeter 5. This uses built-in TextEdit fields and Lua. Work needs no PowerShell for the dashboard.
+
+| Tab | Controls |
+|---|---|
+| General | Theme, tooltips, weather, city, coordinates and drive |
+| Home controls | Football teams, three mixer apps, games, automatic detection and focus minutes |
+| Home links | Six labels and destinations for the Quick Links strip |
+| Work links | Six labels and destinations for the Desk panel |
+
+Click a theme or switch, or edit a field and press **Enter**. Moving focus away also stages edits. Review the pending count, then click **Apply + refresh all**. This writes changed keys to the active settings file and refreshes all Rainmeter skins, which can reset running timers. **Discard** reloads the last saved settings. Closing with **X** drops pending edits. Changing a Home option in Work affects Home only if the two editions share a file.
+
+Use **Open config** or right-click a widget and choose **Edit Orchid Suite settings** for direct editing in Notepad. Avoid editing in two places at once. Use the file for special characters such as URL fragments containing a number sign. Save manual changes and choose **Refresh all** in Rainmeter. The default path is `@Resources\Settings.inc` inside the installed edition.
 
 | Theme setting | Rainmeter colors |
 |---|---|
