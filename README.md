@@ -45,6 +45,19 @@ To use the grayscale palette, set `Theme=Dark`, save and choose **Refresh all**.
 
 Use trusted shortcut destinations only. Keep personal settings outside the public repository. The same settings format works in all editions. Only the widgets you load use their corresponding options.
 
+### Show or hide tooltips
+
+Tooltips are **on by default**. To hide them across all Orchid Suite widgets using the same settings file, right-click a widget, choose **Edit Orchid Suite settings**, and change `ToolTipHidden=0` to `ToolTipHidden=1` under `[Rainmeter]`. Save and choose **Refresh all**. This also hides Quick Links destinations and both strip rows' hover hints. Buttons still work as usual.
+
+If your existing settings file has no `[Rainmeter]` section, append these lines after `@IncludeColors` to hide tooltips. If the section already exists, edit its value there.
+
+```ini
+[Rainmeter]
+ToolTipHidden=1
+```
+
+Set the value back to `0` to show tooltips. Editions with separate settings files can use different values.
+
 ### Quick links
 
 All six buttons in each edition work the same way. Right-click a widget, choose **Edit Orchid Suite settings**, and change the label and destination with the same number. Use `HomeLabel1` and `HomeLink1` through 6 for home, or `Label1` and `Link1` through 6 for Work. Save and **Refresh all**. The existing ChatGPT shortcut works in any slot.
@@ -70,7 +83,7 @@ Each download works on its own. To share settings, copy one complete `Settings.i
 
 ### Upgrade from earlier versions
 
-Back up your installed folder. Install the new folder and transfer your choices into the new settings template. Preserve the include line at the bottom. Copy any old football codes, weather coordinates and shortcut values. Convert lines from `Mixer\Games.txt` to a comma-separated `GameApps` value. If you used `ListedOnly.txt`, set `AutoDetectGames=0`. The new mixer reads these settings directly. For existing Work installs, transfer the values from your old settings file into the new template. Reapply the shared path in `Source.inc` after replacing an edition.
+Back up your installed folder. Install the new folder and transfer your choices into the new settings template. Keep the theme include line in the Variables section. Copy any old football codes, weather coordinates and shortcut values. Convert lines from `Mixer\Games.txt` to a comma-separated `GameApps` value. If you used `ListedOnly.txt`, set `AutoDetectGames=0`. The new mixer reads these settings directly. For existing Work installs, transfer the values from your old settings file into the new template. Reapply the shared path in `Source.inc` after replacing an edition.
 
 ## Work setup
 
