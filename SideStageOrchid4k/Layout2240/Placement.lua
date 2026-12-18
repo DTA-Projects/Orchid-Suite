@@ -1,6 +1,6 @@
 -- Coordinates are physical pixels relative to the selected UHD monitor.
 local panels = {
-    {'Football',        0, 1520},
+    {'Strips',        0, 1520},
     {'Hardware',        0, 1620},
     {'Music',           0, 1720},
     {'Mixer',        1248, 1720},

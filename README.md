@@ -61,7 +61,7 @@ Use a full local or UNC path for a file, folder or Windows shortcut. Spaces are 
 
 For Windows apps, run `Get-StartApps -Name "*ChatGPT*"` in PowerShell and substitute the name of your app. Paste the AppID directly for packaged IDs like `PackageFamily!App`. For other Start menu IDs, put `appid:` before the ID. Windows must have the app or URI handler installed.
 
-When updating just the shortcut buttons, copy both `@Resources\QuickLinks.lua` and your edition's `Football\QuickLinks1120.ini`, `Football\QuickLinks2240.ini` or `Desk\Desk.ini`. Keep your existing `Settings.inc` and refresh.
+When updating just the shortcut buttons, copy both `@Resources\QuickLinks.lua` and your edition's `Strips\QuickLinks1120.ini`, `Strips\QuickLinks2240.ini` or `Desk\Desk.ini`. Keep your existing `Settings.inc` and refresh.
 
 ### Share a file across installations on one PC
 
@@ -114,10 +114,31 @@ At 100% Windows scaling, load **SideStageOrchid → Layout1120 → Setup.ini** a
 ### 4K setup
 
 1. Load **SideStageOrchid4k → Layout2240 → Setup.ini**. Drag the setup panel fully onto the intended 4K monitor. Wait for its display number to update.
-2. Click **Load all widgets with Network** once. To use a subset, load only those skins in Manage instead. For local time, UTC and Unix time, choose **Football → LogClocks2240.ini**.
+2. Click **Load all widgets with Network** once. To use a subset, load only those skins in Manage instead. For local time, UTC and Unix time, choose **Strips → LogClocks2240.ini**.
 3. Click **Align loaded widgets on this display**, then **Close setup**. Alignment uses the monitor containing setup, so it can be left, right, above or below the primary display. Run alignment again after changing the display arrangement or scaling.
 
 The 4K skins use double the original dimensions. Alignment uses Rainmeter 5 [display variables](https://docs.rainmeter.net/manual/variables/built-in-variables/) and [per-skin zoom](https://docs.rainmeter.net/manual/bangs/#SetZoomFactor) to compensate for Windows scaling. Allow individual skin zoom. At fractional scaling, rounding can leave small seams. Use 100% scaling and 100% skin zoom as the reference layout. If alignment is unavailable, position the panels manually using the table.
+
+## Use two strips
+
+Both home editions use **Strips** for the main row. **Strips > Extra** is a second, optional row. Setup loads and aligns only the main row, so your existing window layout still works with one strip.
+
+1. In Rainmeter Manage, expand your edition and open **Strips**. Choose a main widget, such as Football1120.ini for 1080p.
+2. Expand **Strips > Extra**, pick a second widget such as QuickLinks1120.ini and click **Load**. For 4K use the files ending in 2240.ini.
+3. Drag the extra strip above the main strip or into any free space. To remove it, unload the Extra variant. Each row remembers its own position when **Save position** is enabled.
+
+Each row has ten choices. The arrows cycle through Network, Focus, Stopwatch, Week, Quick Links, Log Clocks, Storage, Trends and Stereo within that row. Select Football from Manage for either row. To leave Football, load a different variant in the same folder. Both rows share settings and themes.
+
+To stack two strips without covering a window, change only the left FancyZones window and add the extra strip at the coordinates below. Values are physical pixels relative to the dashboard display.
+
+| Display | Left window size | Extra X, Y | Extra size |
+|---|---|---|---|
+| 1080p | 1120 x 710 | 0, 710 | 1120 x 50 |
+| 4K | 2240 x 1420 | 0, 1420 | 2240 x 100 |
+
+### Upgrade from the old Football folder
+
+Unload the old Football variant. Move the old Football folder outside the installed skin, then copy the complete Strips folder and matching Layout1120 or Layout2240 folder from the new edition. Keep your existing settings and resources. Choose **Refresh all**, load the desired main strip and run alignment again. The ticker files still use Football in their names. The Work edition is unchanged.
 
 ## Window layout
 
@@ -174,7 +195,7 @@ These settings are unofficial and may be rewritten or ignored after an update. T
 
 Open [settings and themes](#settings-and-themes) to customize either home edition.
 
-- **Strips** — Use the arrows to cycle through network and uptime, focus timer, stopwatch, week calendar, quick links, log clocks, storage, trends and stereo levels. Select football in setup or under Rainmeter’s Football variants. To switch back, load `Network1120.ini` or `Network2240.ini`.
+- **Strips** - [Display one or two strips](#use-two-strips) with separate controls. Select football in setup or through Manage.
 - **Quick links** - [Set any button](#quick-links) to a website, folder, application or registered URI.
 - **Football** - [Choose your teams](#choose-your-football-teams) before using the ticker. Both lists start empty.
 - **Music** — Spotify and YouTube can both supply the current Windows media session. The 48-band visualizer follows system output. If artwork is missing, check that the app exposes playback controls to Windows.
