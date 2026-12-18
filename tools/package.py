@@ -6,7 +6,7 @@ import subprocess
 import zipfile
 
 FOLDER = "OrchidSuite"
-VERSION = "2.1.1"
+VERSION = "2.2"
 
 
 def archive(files):

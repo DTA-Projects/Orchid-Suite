@@ -1,15 +1,17 @@
 # Orchid Suite
 
-One Rainmeter 5 installer for Windows 11. Choose Home, Compact Home, Compact Work or Work in Setup and place the dashboard on one landscape monitor. All layouts use the same themes and settings file.
+Version 2.2 adds a welcome guide for first-time setup. One Rainmeter 5 installer for Windows 11. Choose Home, Compact Home, Compact Work or Work in Setup and place the dashboard on one landscape monitor. All layouts use the same themes and settings file.
 
 [**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
 
 ## Download and install
 
 1. Install [Rainmeter 5.0 or newer](https://www.rainmeter.net/changes-5.0/). Orchid Suite requires version 5.0 or later for editable settings fields and individual skin zoom. Leave **Force** off under the default zoom setting so individual skins can resize. [PowerToys](https://github.com/microsoft/PowerToys) is optional.
-2. Double-click the installer and click **Install** with the load option enabled. It opens Setup. For a manual installation, drag the single `OrchidSuite` folder inside the ZIP into `Documents\Rainmeter\Skins`, choose **Refresh all** and load **OrchidSuite > Setup > Setup.ini**. Avoid nesting the folder twice.
-3. Drag Setup fully onto the target display. Check its resolution and DPI. Select a layout, choose the taskbar mode and turn widgets on or off. Review the [Home helpers](#entertainment-setup) before enabling Mixer or Hardware.
+2. Double-click the installer and leave **Load included skins** checked, then click **Install**. On a clean install, only the welcome guide opens. If you leave the box unchecked, load **OrchidSuite > Setup > Setup.ini** in Manage Rainmeter. For a manual installation, drag the single `OrchidSuite` folder inside the ZIP into `Documents\Rainmeter\Skins`, choose **Refresh all** and load **OrchidSuite > Setup > Setup.ini**. Avoid nesting the folder twice.
+3. Drag Setup fully onto the target display. Check its resolution and DPI. Choose a layout and click its review button, such as **Review Home layout**. You can switch layouts and toggle widgets without loading them. Leave taskbar and resolution on **Auto** to start. Review the [Home helpers](#entertainment-setup) before enabling Mixer or Hardware.
 4. Click **Apply layout**, wait for the zoom and dashboard position to appear, then close Setup. Right-click a widget and choose **Orchid Suite setup** to change placement later. Reapply after changing Windows taskbar settings, scaling or monitors.
+
+After you apply a layout, Setup opens directly to the layout controls. Click the **Orchid Suite** title in Setup to revisit the guide. Closing the guide before applying leaves the first-run step unfinished.
 
 | Layout | Best fit | Default widgets |
 |---|---|---|
@@ -299,7 +301,7 @@ Back up settings, unload OrchidSuite skins in Rainmeter and remove the installed
 
 From a clean Git checkout, review and commit the public skin sources first. Run `python tools/package.py` with Python 3.9+ and Git. The builder reads the OrchidSuite folder from `HEAD`, excluding uncommitted changes. Review both files in `downloads` before publishing.
 
-Run `python tests/test_downloads.py` to check package contents and control spacing. With a Lua interpreter, run `lua tests/layout.lua` to check profile migration, widget selection and placement.
+Run `python tests/test_downloads.py` to check package contents and control spacing. With a Lua interpreter, run `lua tests/layout.lua` to check the welcome flow, profile migration, widget selection and placement.
 
 ## License
 

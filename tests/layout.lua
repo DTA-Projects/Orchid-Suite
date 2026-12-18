@@ -1,9 +1,12 @@
 -- Run from the repository root with lua tests/layout.lua.
 local vars={LayoutProfile='Compact',Panel7='0',Panel9='1',MainStrip='Football'}
 local loaded,positions={},{}
+local shown={}
 SKIN={}
 function SKIN:GetVariable(key,default) return vars[key] or default or key end
 function SKIN:Bang(action,a,b,c,d,e)
+    if action=='!ShowMeterGroup' then shown[a]=true end
+    if action=='!HideMeterGroup' then shown[a]=false end
     if action=='!WriteKeyValue' then vars[b]=c end
     if action=='!ActivateConfig' then loaded[a]=b end
     if action=='!DeactivateConfig' then loaded[a]=nil end
@@ -16,8 +19,21 @@ local function commit()
     Update()
 end
 Initialize()
-render()
+start()
+assert(shown.Welcome and not shown.Controls)
+for i=1,4 do
+    pick(i)
+    assert(not next(loaded) and not vars.SetupComplete and vars.LayoutProfile=='Compact')
+end
+pick(3)
+review()
+assert(shown.Controls and not shown.Welcome and not next(loaded) and not vars.SetupComplete)
 commit()
+assert(vars.SetupComplete=='1')
+shown={}
+Initialize()
+start()
+assert(not shown.Welcome)
 assert(vars.LayoutProfile=='CompactWork' and vars.CompactClock=='0' and vars.CompactDesk=='1')
 assert(loaded['OrchidSuite\\Work\\Desk']=='Desk.ini' and not loaded['OrchidSuite\\Work\\Clock'])
 toggle(1)

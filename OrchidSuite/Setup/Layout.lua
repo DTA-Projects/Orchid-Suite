@@ -123,6 +123,41 @@ function render()
     else status('Work uses the Work links tab and runs without PowerShell helpers.') end
 end
 
+-- The guide never activates widgets. Apply is the only step that saves a layout.
+function pick(i)
+    if pending then return end
+    if i then prefs.LayoutProfile=profiles[i] end
+    for n,name in ipairs(profiles) do
+        button('Choice'..n,titles[n],prefs.LayoutProfile==name)
+        if prefs.LayoutProfile==name then paint('WelcomeReviewButton','Text','Review '..titles[n]..' layout') end
+    end
+    local home=prefs.LayoutProfile=='Home' or prefs.LayoutProfile=='CompactHome'
+    paint('WelcomeNote','Text',home and 'Hardware and Mixer use local PowerShell helpers. You can disable them before applying.'
+        or 'These widgets run without PowerShell. Desk uses the Work links tab.')
+    SKIN:Bang('!Redraw')
+end
+
+function welcome()
+    if pending then return end
+    SKIN:Bang('!HideMeterGroup','Controls')
+    SKIN:Bang('!ShowMeterGroup','Welcome')
+    pick()
+end
+
+function dismissGuide()
+    SKIN:Bang('!DeactivateConfig')
+end
+
+function review()
+    SKIN:Bang('!HideMeterGroup','Welcome')
+    SKIN:Bang('!ShowMeterGroup','Controls')
+    render()
+end
+
+function start()
+    if SKIN:GetVariable('SetupComplete','0')=='1' then render() else welcome() end
+end
+
 function selectProfile(i)
     if pending then return end
     prefs.LayoutProfile=profiles[i]
@@ -220,6 +255,7 @@ function apply(display,device,dpi,w,h,x,y,wx,wy,ww,wh)
         prefs.WidgetSize,dpi,w,h,wx-x,wy-y,ww,wh,flags())
     if not coords then status('Select at least one widget and check your display size.') return end
     local path=SKIN:GetVariable('SuiteSettings')
+    SKIN:Bang('!WriteKeyValue','Variables','SetupComplete','1',path)
     for k,v in pairs(prefs) do SKIN:Bang('!WriteKeyValue','Variables',k,tostring(v),path) end
     for profile,keys in pairs(compactKeys) do
         for i,key in pairs(keys) do

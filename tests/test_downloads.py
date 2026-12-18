@@ -26,10 +26,13 @@ class Downloads(unittest.TestCase):
                 self.assertEqual(manual.read(p), Path(p).read_bytes())
                 self.assertEqual(package.read("Skins/" + p), manual.read(p))
             options = parse(package.read("RMSKIN.ini"))["rmskin"]
+            self.assertEqual(options["Version"], "2.2")
+            self.assertEqual(options["LoadType"], "Skin")
             self.assertEqual(options["Load"], r"OrchidSuite\Setup\Setup.ini")
             self.assertEqual(options["VariableFiles"].split("|"), [
                 r"OrchidSuite\@Resources\Settings.inc", r"OrchidSuite\@Resources\Source.inc"])
             settings = parse(manual.read("OrchidSuite/@Resources/Settings.inc"))["Variables"]
+            self.assertEqual(settings["SetupComplete"], "0")
             self.assertEqual(settings["WeatherOff"], "1")
             self.assertEqual(settings["NFLTeams"] + settings["CollegeTeams"], "")
             for key in ("CompactClock", "CompactDesk"):
@@ -40,6 +43,10 @@ class Downloads(unittest.TestCase):
     def test_controls(self):
         setup = parse(Path("OrchidSuite/Setup/Setup.ini").read_bytes())
         for i, title in enumerate(("Home", "Compact Home", "Compact Work", "Work"), 1):
+            choice = setup[f"Choice{i}"]
+            self.assertEqual(choice["Text"], title)
+            self.assertIn(f"pick({i})", choice["LeftMouseUpAction"])
+            self.assertEqual(choice["Group"], "Welcome")
             profile = setup[f"Profile{i}"]
             self.assertEqual(profile["Text"], title)
             self.assertIn(f"selectProfile({i})", profile["LeftMouseUpAction"])
