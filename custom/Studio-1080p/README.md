@@ -8,10 +8,10 @@ Studio fits the Home player and mixer beside the Work system monitor, tabbed Des
 
 ## Install and switch
 
-1. Install [Orchid Suite 2.2](../../README.md#download-and-install) and follow the [Home helper instructions](../../README.md#entertainment-setup) for Mixer. Studio uses the existing audio worker and Work system counters. The Home Hardware worker is unnecessary.
-2. Double-click the downloaded `.rmskin` and choose **Install**. This adds five Studio variants and a launcher. For manual installation, merge the adjacent `OrchidSuite` folder into your Rainmeter Skins directory instead.
+1. Install [Orchid Suite 2.2](../../README.md#download-and-install) and follow the [Home helper instructions](../../README.md#entertainment-setup) for Mixer and Hardware. Studio starts the existing Sensors.ps1 reader without loading the Hardware strip. CPU and GPU temperatures appear in °C alongside utilization. Enable monitoring in MSI Afterburner or HWiNFO Gadget. Missing readings and samples older than five seconds show `--`.
+2. Double-click the downloaded `.rmskin` and choose **Install**. This adds five Studio variants, a temperature script and a launcher. For manual installation, merge the adjacent `OrchidSuite` folder into your Rainmeter Skins directory instead.
 3. In Rainmeter, choose **Refresh all** and load **OrchidSuite → Setup → Studio.ini**. Move the launcher to the target display and click **Apply Studio**. Wait for the row position to appear, then unload the launcher. Applying replaces the active Orchid Suite dashboard on that display and moves any active suite widgets from other displays.
-4. Use the regular settings dashboard to edit Work shortcuts, mixer apps, weather and theme. To switch back, load **Setup → Setup.ini**, choose a standard layout and click **Apply layout**. To remove Studio, switch back first and remove only the five Studio.ini variants, Setup/Studio.ini and Setup/Studio.lua.
+4. Use the regular settings dashboard to edit **Home links** for all six Desk shortcuts, mixer apps, weather and theme. To switch back, load **Setup → Setup.ini**, choose a standard layout and click **Apply layout**. To remove Studio, switch back first and remove only the five Studio.ini variants, Setup/Studio.ini, Setup/Studio.lua and Work/System/StudioTemps.lua.
 
 ## Placement
 
@@ -36,4 +36,4 @@ A 48 px bottom taskbar moves the row to Y = 852. Set both app heights to 852 in 
 
 ## Quick check
 
-Play a track, click the timeline and watch the spectrum. The current Windows media session must support seeking. Drag a mixer slider and check that the thumb follows the pointer. Switch Desk between Week, Quick links, Scratchpad and KQL ranges. Check that the clock stays clear of the weather text.
+Play a track, click the timeline and watch the spectrum. Scroll down over the timeline to rewind by 5% or up to advance by 5%. The current Windows media session must support seeking. Drag a mixer slider and check that the thumb follows the pointer. Switch Desk between Week, Quick links, Scratchpad and KQL ranges. Verify that Quick links uses your Home labels and destinations. Check that the clock stays clear of the weather text.

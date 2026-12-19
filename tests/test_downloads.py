@@ -14,6 +14,46 @@ def parse(data):
 
 
 class Downloads(unittest.TestCase):
+    def test_player_controls(self):
+        players = [
+            "OrchidSuite/Music/Music.ini",
+            "custom/Home-1080p/OrchidSuite/Music/Music.ini",
+            "custom/Studio-1080p/OrchidSuite/Music/Studio.ini",
+        ]
+        for path in players:
+            with self.subTest(player=path):
+                skin = parse(Path(path).read_bytes())
+                area = skin["SeekArea"]
+                for key in ("X", "W"):
+                    self.assertEqual(area[key], skin["TrackBar"][key])
+                for action, position in (("LeftMouseUp", "$MouseX:%$"),
+                                         ("MouseScrollDown", "-5"),
+                                         ("MouseScrollUp", "+5")):
+                    self.assertIn("SetPosition " + position, area[action + "Action"])
+
+    def test_custom_installers(self):
+        for layout, name in (("Home", "AlignedHome"), ("Studio", "Studio")):
+            root = Path("custom") / (layout + "-1080p")
+            with ZipFile(root / ("OrchidSuite-" + name + "-1080p.rmskin")) as package:
+                self.assertIsNone(package.testzip())
+                self.assertEqual(parse(package.read("RMSKIN.ini"))["rmskin"]["MergeSkins"], "1")
+                for path in (root / "OrchidSuite").rglob("*"):
+                    if path.is_file() and path.suffix in (".ini", ".lua"):
+                        self.assertEqual(package.read("Skins/" + path.relative_to(root).as_posix()),
+                                         path.read_bytes())
+
+    def test_studio_home_links_and_temps(self):
+        root = Path("custom/Studio-1080p/OrchidSuite/Work")
+        desk = parse((root / "Desk/Studio.ini").read_bytes())
+        self.assertEqual(desk["ShortcutLauncher"]["LinkPrefix"], "HomeLink")
+        for i in range(6):
+            self.assertEqual(desk[f"Site{i}"]["Text"], f"#HomeLabel{i+1}#")
+        system = parse((root / "System/Studio.ini").read_bytes())
+        self.assertIn(r"#ROOTCONFIGPATH#Hardware\Sensors.ps1", system["Reader"]["Parameter"])
+        self.assertTrue((root / "System" / system["Temperatures"]["ScriptFile"]).is_file())
+        for key in ("CpuHeat", "GpuHeat"):
+            self.assertEqual(system[key]["Meter"], "String")
+
     def test_installer(self):
         data = Path("downloads/OrchidSuite.rmskin").read_bytes()
         self.assertEqual(struct.unpack("<QB7s", data[-16:]), (len(data)-16, 0, b"RMSKIN\0"))

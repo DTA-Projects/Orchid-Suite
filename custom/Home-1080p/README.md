@@ -36,6 +36,6 @@ The following rectangles belong to Rainmeter. Leave them outside the two app zon
 
 ## Check playback and placement
 
-Play a seekable song or video. Click halfway along the bar to jump to the midpoint, then click near the start to rewind. The 4 px line has a 22 px click area. Rainmeter sends a percentage to the Windows-selected media session. The app or site must accept seeking. See [Rainmeter NowPlaying](https://docs.rainmeter.net/manual/measures/nowplaying/).
+Play a seekable song or video. Click halfway along the bar to jump to the midpoint, then click near the start to rewind. Scroll down over the timeline to rewind by 5% or up to advance by 5%. The 4 px line has a 22 px click area. Rainmeter sends a percentage to the Windows-selected media session. The app or site must accept seeking. See [Rainmeter NowPlaying](https://docs.rainmeter.net/manual/measures/nowplaying/).
 
 Confirm all three bottom panels start at Y = 860 and end at the bottom of the display. To undo, restore the three original files, refresh Rainmeter, reapply Home and restore the right zone to 800 × 900.

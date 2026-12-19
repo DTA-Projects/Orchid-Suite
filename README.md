@@ -6,7 +6,7 @@
 
 Orchid Suite brings music controls, system stats, clocks and work tools to one Windows 11 monitor. Version 2.2 includes a welcome guide to help you choose a layout and review your widgets before loading them.
 
-[**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/releases/latest/download/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/releases/latest/download/OrchidSuite.zip) | [Changelog](CHANGELOG.md) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
+[**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Changelog](CHANGELOG.md) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
 
 ![Home in Orchid with network and hardware stats, music controls, volume mixer and clock](screenshots/home-orchid.png)
 
@@ -97,8 +97,8 @@ Click **Settings dashboard** in Setup, right-click a widget and select **Orchid 
 |---|---|
 | General | Theme, tooltips, weather, city, coordinates and drive |
 | Home controls | Football teams, three mixer apps, games, automatic detection and focus minutes |
-| Home links | Six labels and destinations for the Quick Links strip |
-| Work links | Six labels and destinations for the Desk panel |
+| Home links | Six labels and destinations for the Quick Links strip and Studio Desk |
+| Work links | Six labels and destinations for Work and Compact Work Desk |
 
 Click a theme or switch, or edit a field and press **Enter**. Moving focus away also stages edits. Review the pending count, then click **Apply + refresh all**. This writes changed keys to the active settings file and refreshes all Rainmeter skins, which can reset running timers. **Discard** reloads the last saved settings. Closing with **X** drops pending edits. Choose **Layout setup** in the dashboard for layout, taskbar and sizing controls. Apply any pending edits before switching panels.
 
@@ -306,9 +306,9 @@ The [custom folder](custom/) contains optional layouts built from existing widge
 | Available configuration | Widget placement | App space above it |
 | --- | --- | --- |
 | [Aligned Home](custom/Home-1080p/) | A 220 px clock lines up with the player and mixer. Quick Links and Hardware stay on the left. | 1120 × 760 and 800 × 860 |
-| [Studio](custom/Studio-1080p/) | Player with visualizer, mixer, Work System, Desk and Work clock share one 180 px row. | 1120 × 900 and 800 × 900 |
+| [Studio](custom/Studio-1080p/) | Player with visualizer, mixer, System with CPU and GPU temperatures, Desk with Home links and Work clock share one 180 px row. | 1120 × 900 and 800 × 900 |
 
-Both players support click-to-seek when the current media session allows it. Each guide includes installation, switching and FancyZones dimensions.
+Every player supports the same timeline controls when the media session allows seeking. Each guide includes installation, switching and FancyZones dimensions.
 
 ### Ideas for future layouts
 
@@ -324,7 +324,7 @@ Open [settings and themes](#settings-and-themes) to customize Home.
 - **Strips** - [Display one or two strips](#use-two-strips) with separate controls. Select football in setup or through Manage.
 - **Quick links** - [Set any button](#quick-links) to a website, folder, application or registered URI.
 - **Football** - [Choose your teams](#choose-your-football-teams) before using the ticker. Both lists start empty.
-- **Music** — Spotify and YouTube can both supply the current Windows media session. The 48-band visualizer follows system output. If artwork is missing, check that the app exposes playback controls to Windows.
+- **Music** — Spotify and YouTube can both supply the current Windows media session. In Home, Compact Home, Aligned Home and Studio, click the timeline to jump to a position. Scroll down over it to rewind or up to advance by 5% of the track or video per step. The active Windows media session must support seeking. The 48-band visualizer follows system output. If artwork is missing, check that the app exposes playback controls to Windows.
 - **Mixer** — Click a channel label to mute, scroll to adjust, or drag its slider. Discord may show IDLE until it has an audio session. Focus a fullscreen or borderless game while it plays audio for automatic detection. Use `GameApps` in settings for manual matching.
 - **Hardware** — Start MSI Afterburner with CPU and GPU usage and temperature monitoring enabled. The reader can also use HWiNFO gadget data. Windows fallback readings can differ from Afterburner and unavailable temperatures show dashes.
 
