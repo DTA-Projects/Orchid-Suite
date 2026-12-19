@@ -1,0 +1,46 @@
+name: Publish Orchid Suite 2.2.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-2.2.0.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: orchid-release-2-2-0
+
+jobs:
+  release:
+    if: github.repository == 'DTA-Projects/Orchid-Suite' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check the reviewed packages and layouts
+        run: |
+          set -eu
+          test "$(git hash-object downloads/OrchidSuite.rmskin)" = 35ee71bf084b8b5492a7402a63549aa7e3a9aee5
+          test "$(git hash-object downloads/OrchidSuite.zip)" = 01f174da547aeb5ff57b694a131af3069331f27f
+          python3 tests/test_downloads.py
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.1
+          lua5.1 tests/layout.lua
+          sed -n '/^## 2\.2\.0 /,/^## /p' CHANGELOG.md | sed '/^## /d' > "$RUNNER_TEMP/notes.md"
+          grep -q 'OrchidSuite.rmskin' "$RUNNER_TEMP/notes.md"
+      - name: Publish the tested downloads and verify both assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create v2.2.0 downloads/OrchidSuite.rmskin downloads/OrchidSuite.zip \
+            --target "$GITHUB_SHA" --title 'Orchid Suite 2.2 — Universal Dashboard' \
+            --notes-file "$RUNNER_TEMP/notes.md" --latest
+          gh release download v2.2.0 --dir "$RUNNER_TEMP/assets"
+          for file in OrchidSuite.rmskin OrchidSuite.zip; do
+            cmp "downloads/$file" "$RUNNER_TEMP/assets/$file"
+          done
