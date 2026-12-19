@@ -1,11 +1,15 @@
 # Studio • five panels in one row
 
+[**Install OrchidSuite-Studio-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Studio-1080p/OrchidSuite-Studio-1080p.rmskin) | [Get the base suite](../../README.md#download-and-install)
+
+**Requires Orchid Suite 2.2 and Rainmeter 5.** This add-on merges into the installed suite and leaves your settings in place.
+
 Studio fits the Home player and mixer beside the Work system monitor, tabbed Desk and local clock. All five panels share the selected theme. The music panel keeps its cover art, transport buttons, click-to-seek timeline and 48-band output visualizer. The mixer keeps its five independent sliders.
 
 ## Install and switch
 
 1. Install [Orchid Suite 2.2](../../README.md#download-and-install) and follow the [Home helper instructions](../../README.md#entertainment-setup) for Mixer. Studio uses the existing audio worker and Work system counters. The Home Hardware worker is unnecessary.
-2. Download the repository using **Code → Download ZIP**. From this configuration, merge only the enclosed `OrchidSuite` folder into your existing Rainmeter Skins directory. This adds five Studio variants and a launcher. Keep the original files and settings.
+2. Double-click the downloaded `.rmskin` and choose **Install**. This adds five Studio variants and a launcher. For manual installation, merge the adjacent `OrchidSuite` folder into your Rainmeter Skins directory instead.
 3. In Rainmeter, choose **Refresh all** and load **OrchidSuite → Setup → Studio.ini**. Move the launcher to the target display and click **Apply Studio**. Wait for the row position to appear, then unload the launcher. Applying replaces the active Orchid Suite dashboard on that display and moves any active suite widgets from other displays.
 4. Use the regular settings dashboard to edit Work shortcuts, mixer apps, weather and theme. To switch back, load **Setup → Setup.ini**, choose a standard layout and click **Apply layout**. To remove Studio, switch back first and remove only the five Studio.ini variants, Setup/Studio.ini and Setup/Studio.lua.
 

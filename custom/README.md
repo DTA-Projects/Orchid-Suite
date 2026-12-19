@@ -1,6 +1,8 @@
 # Custom layouts
 
-These optional configurations reuse the widgets in [Orchid Suite](../README.md). Download the repository with **Code → Download ZIP**, then follow the guide for the layout you want. The standard release keeps its original dimensions.
+These optional configurations reuse the widgets in [Orchid Suite](../README.md). Install Orchid Suite 2.2 first, then choose an add-on below. Back up your installation before applying Aligned Home. The standard release keeps its original dimensions.
+
+[**Install OrchidSuite-AlignedHome-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Home-1080p/OrchidSuite-AlignedHome-1080p.rmskin) | [**Install OrchidSuite-Studio-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Studio-1080p/OrchidSuite-Studio-1080p.rmskin)
 
 | Configuration | Bottom of a 1080p display | Installation |
 | --- | --- | --- |

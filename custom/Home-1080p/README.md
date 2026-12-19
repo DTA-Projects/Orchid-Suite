@@ -1,11 +1,15 @@
 # Home 1080p • aligned clock and interactive playback
 
+[**Install OrchidSuite-AlignedHome-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Home-1080p/OrchidSuite-AlignedHome-1080p.rmskin) | [Get the base suite](../../README.md#download-and-install)
+
+**Requires Orchid Suite 2.2 and Rainmeter 5.** This add-on merges into the installed suite and leaves your settings in place.
+
 An optional overlay for Orchid Suite 2.2 on a 1920 × 1080 display at 100% scaling with no reserved taskbar. The three files under OrchidSuite replace the matching files in an existing installation. Keep this custom folder outside the main source skin so standard packages stay unchanged.
 
 ## Install
 
 1. Back up the installed OrchidSuite folder outside Rainmeter's Skins directory. If you use another version, compare the three files before replacing them.
-2. Copy the OrchidSuite folder beside this guide into your Rainmeter Skins directory. Merge folders and replace only Music/Music.ini, ClockWeather/ClockWeather.ini and Setup/Layout.lua. Keep your existing settings, links, weather and mixer configuration.
+2. Double-click the downloaded `.rmskin` and choose **Install**. This replaces `Music/Music.ini`, `ClockWeather/ClockWeather.ini` and `Setup/Layout.lua`. For manual installation, merge the adjacent `OrchidSuite` folder into your Rainmeter Skins directory instead.
 3. Choose **Refresh all** in Rainmeter and open **OrchidSuite → Setup → Setup.ini** on the second monitor. Choose Home, Full taskbar mode and 100% widget size. Enable Music, Mixer, Hardware, Clock + weather and the main strip. Set Main to QuickLinks and disable the extra strip. Choose **Apply layout**. Use Orchid for the pictured colors.
 4. Update FancyZones below. The adjusted Home clock height also scales if you later switch resolutions. Compact Home uses the same interactive Music skin.
 
