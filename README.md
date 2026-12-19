@@ -1,8 +1,12 @@
 # Orchid Suite
 
-Version 2.2 adds a welcome guide for first-time setup. One Rainmeter 5 installer for Windows 11. Choose Home, Compact Home, Compact Work or Work in Setup and place the dashboard on one landscape monitor. All layouts use the same themes and settings file.
+Orchid Suite brings music controls, system stats, clocks and work tools to one Windows 11 monitor. Version 2.2 includes a welcome guide to help you choose a layout and review your widgets before loading them.
 
 [**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
+
+![Home in Orchid with network and hardware stats, music controls, volume mixer and clock](screenshots/home-orchid.png)
+
+[Compare layouts and themes](#layouts-and-themes) · [Settings guide](#settings-and-themes)
 
 ## Download and install
 
@@ -13,12 +17,49 @@ Version 2.2 adds a welcome guide for first-time setup. One Rainmeter 5 installer
 
 After you apply a layout, Setup opens directly to the layout controls. Click the **Orchid Suite** title in Setup to revisit the guide. Closing the guide before applying leaves the first-run step unfinished.
 
+| Choose a display and layout | Review widgets before applying |
+| --- | --- |
+| ![Welcome guide with four layout choices](screenshots/welcome.png) | ![Home setup with automatic sizing and optional widgets](screenshots/setup.png) |
+
+### Layouts and themes
+
 | Layout | Best fit | Default widgets |
 |---|---|---|
 | Home | Media and chat, including 1080p and 4K | Music, Mixer, Hardware, Clock/Weather and one strip. A second strip is optional. |
 | Compact Home | Laptop media controls | Quick Links from Home links, Hardware, Music and Mixer |
 | Compact Work | Laptop reference tools | Clock/Weather and Desk with the Work links, calendar and scratchpad |
 | Work | Wide dashboard below three windows | Clock, Time, Desk and System |
+
+**Compact Home** centers shortcuts, hardware and audio controls below your windows.
+
+![Compact Home with Quick Links above the hardware strip, player and mixer](screenshots/compact-home.png)
+
+**Compact Work** pairs the local clock with a tabbed planner.
+
+![Compact Work with a clock and the current week](screenshots/compact-work.png)
+
+**Work** adds UTC, time zones and system stats in a single row.
+
+![Work with local time, UTC, four US time zones, a weekly calendar and system usage](screenshots/work.png)
+
+<details>
+<summary>Compare Home in Dark, Glacier and Ember</summary>
+
+The [Orchid preview](#orchid-suite) at the top shows the same layout. Switch themes in **Settings dashboard > General**.
+
+**Dark**
+
+![Home with black panels and gray controls](screenshots/home-dark.png)
+
+**Glacier**
+
+![Home with navy panels and cyan controls](screenshots/home-glacier.png)
+
+**Ember**
+
+![Home with dark brown panels and orange controls](screenshots/home-ember.png)
+
+</details>
 
 Each Apply replaces the active OrchidSuite dashboard on one monitor. It unloads unselected OrchidSuite panels. Other suites stay open. Each layout remembers its own widget switches. Taskbar mode, resolution and widget size are shared. Compact Home, Compact Work and Work show a schematic preview with disabled widgets dimmed. Compact layouts center a single remaining bottom panel. Home and Work can leave empty slots. The universal package includes the Home helpers even for Work, but only loading Hardware or Mixer starts them.
 
@@ -45,6 +86,8 @@ The window tables below are full-screen examples. For a bottom taskbar, subtract
 ### Settings dashboard
 
 Click **Settings dashboard** in Setup, right-click a widget and select **Orchid Suite dashboard**, or load **Settings > Settings.ini** in Rainmeter 5. This uses built-in TextEdit fields and Lua. Work needs no PowerShell for the dashboard.
+
+![General settings with four themes, tooltip and weather switches, sample coordinates and drive selection](screenshots/settings.png)
 
 | Tab | Controls |
 |---|---|
@@ -294,8 +337,8 @@ Back up settings, unload OrchidSuite skins in Rainmeter and remove the installed
 
 1. Use public defaults and a clean desktop. Close personal apps, hide notifications, clear notes and avoid visible locations, teams, private links, accounts or workplace data. Use sample content for Work.
 2. Choose a theme, refresh and close Setup. Press **Win + Shift + S**, select just the dashboard and save a PNG. Use the same crop for each theme. Review the image at full size.
-3. On GitHub choose **Add file > Upload files**. Drag in a folder named `screenshots` containing `home-orchid.png`, `home-dark.png`, `home-glacier.png`, `home-ember.png`, `home-4k.png` `compact-home.png`, `compact-work.png` or `work-4k.png`. Review the upload and commit.
-4. Edit this README and insert a line for each uploaded image below the introduction. For example, use `![Home dashboard in the Dark theme](screenshots/home-dark.png)`. Match capitalization exactly. Preview before committing.
+3. Upload the PNG to the [screenshots folder](screenshots/). To replace an existing preview, keep its filename.
+4. For a new image, add a relative image link with descriptive alt text near the corresponding section. Preview the README and check the image before committing.
 
 ## Rebuild downloads
 
