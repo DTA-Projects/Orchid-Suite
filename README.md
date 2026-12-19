@@ -10,7 +10,7 @@ Orchid Suite brings music controls, system stats, clocks and work tools to one W
 
 ![Home in Orchid with network and hardware stats, music controls, volume mixer and clock](screenshots/home-orchid.png)
 
-[Compare layouts and themes](#layouts-and-themes) · [Settings guide](#settings-and-themes)
+[Compare layouts and themes](#layouts-and-themes) · [Custom configurations](#custom-configurations) · [Settings guide](#settings-and-themes)
 
 ## Download and install
 
@@ -298,6 +298,24 @@ Discord uses desktop coordinates. This example assumes the second display starts
 Save and reopen Discord using its normal shortcut. Check that the close button is visible and test switching with ChatGPT. Repeat after quitting and reopening Discord.
 
 These settings are unofficial and may be rewritten or ignored after an update. To undo the edit, quit Discord and restore your backup.
+
+## Custom configurations
+
+The [custom folder](custom/) contains optional layouts built from existing widgets. The standard downloads and screenshots still show the original layouts. These examples assume a 1920 × 1080 display with no taskbar on that monitor.
+
+| Available configuration | Widget placement | App space above it |
+| --- | --- | --- |
+| [Aligned Home](custom/Home-1080p/) | A 220 px clock lines up with the player and mixer. Quick Links and Hardware stay on the left. | 1120 × 760 and 800 × 860 |
+| [Studio](custom/Studio-1080p/) | Player with visualizer, mixer, Work System, Desk and Work clock share one 180 px row. | 1120 × 900 and 800 × 900 |
+
+Both players support click-to-seek when the current media session allows it. Each guide includes installation, switching and FancyZones dimensions.
+
+### Ideas for future layouts
+
+- **Mirrored Home** moves the clock and narrow app zone to the left, with the player, mixer and strips under the right-hand browser.
+- **Desk and media** puts a wider Work Desk between the player and mixer. Move the clock above Desk and keep the app zones on either side taller.
+- **Right sidebar** stacks the Work clock, System, mixer and player along the right edge for a full-height app on the left.
+- **Wide Studio** keeps the five-panel order on an ultrawide screen and gives the extra width to track titles and Desk shortcuts.
 
 ## Make it yours
 

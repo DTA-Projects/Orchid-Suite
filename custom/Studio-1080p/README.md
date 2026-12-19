@@ -1,0 +1,35 @@
+# Studio • five panels in one row
+
+Studio fits the Home player and mixer beside the Work system monitor, tabbed Desk and local clock. All five panels share the selected theme. The music panel keeps its cover art, transport buttons, click-to-seek timeline and 48-band output visualizer. The mixer keeps its five independent sliders.
+
+## Install and switch
+
+1. Install [Orchid Suite 2.2](../../README.md#download-and-install) and follow the [Home helper instructions](../../README.md#entertainment-setup) for Mixer. Studio uses the existing audio worker and Work system counters. The Home Hardware worker is unnecessary.
+2. Download the repository using **Code → Download ZIP**. From this configuration, merge only the enclosed `OrchidSuite` folder into your existing Rainmeter Skins directory. This adds five Studio variants and a launcher. Keep the original files and settings.
+3. In Rainmeter, choose **Refresh all** and load **OrchidSuite → Setup → Studio.ini**. Move the launcher to the target display and click **Apply Studio**. Wait for the row position to appear, then unload the launcher. Applying replaces the active Orchid Suite dashboard on that display and moves any active suite widgets from other displays.
+4. Use the regular settings dashboard to edit Work shortcuts, mixer apps, weather and theme. To switch back, load **Setup → Setup.ini**, choose a standard layout and click **Apply layout**. To remove Studio, switch back first and remove only the five Studio.ini variants, Setup/Studio.ini and Setup/Studio.lua.
+
+## Placement
+
+At 1920 × 1080, 100% Windows scaling and no taskbar on this monitor, the launcher uses 75% Rainmeter zoom. All panels occupy Y = 900 through 1079.
+
+| Panel | X | Width | Height |
+| --- | ---: | ---: | ---: |
+| Player and visualizer | 0 | 420 | 180 |
+| Volume mixer | 420 | 372 | 180 |
+| System | 792 | 324 | 180 |
+| Desk | 1116 | 474 | 180 |
+| Local clock and weather | 1590 | 330 | 180 |
+
+In **PowerToys → FancyZones**, duplicate your Canvas layout and create only the two app zones below. Apply it to the dashboard monitor and Shift-drag each window into place. Compared with aligned Home, the left zone gains 140 px and the right gains 40 px.
+
+| Zone | X | Y | Width | Height |
+| --- | ---: | ---: | ---: | ---: |
+| Browser | 0 | 0 | 1120 | 900 |
+| Chat or media | 1120 | 0 | 800 | 900 |
+
+A 48 px bottom taskbar moves the row to Y = 852. Set both app heights to 852 in that case. The launcher fits the available width and reserves the Windows work area. At other sizes, use its reported logical Y and your editor's units.
+
+## Quick check
+
+Play a track, click the timeline and watch the spectrum. The current Windows media session must support seeking. Drag a mixer slider and check that the thumb follows the pointer. Switch Desk between Week, Quick links, Scratchpad and KQL ranges. Check that the clock stays clear of the weather text.
