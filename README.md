@@ -1,8 +1,12 @@
 # Orchid Suite
 
+[![Latest release](https://img.shields.io/github/v/release/DTA-Projects/Orchid-Suite?color=bc477a)](https://github.com/DTA-Projects/Orchid-Suite/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-467c76)](LICENSE)
+[![Release downloads](https://img.shields.io/github/downloads/DTA-Projects/Orchid-Suite/total?color=526ca5)](https://github.com/DTA-Projects/Orchid-Suite/releases)
+
 Orchid Suite brings music controls, system stats, clocks and work tools to one Windows 11 monitor. Version 2.2 includes a welcome guide to help you choose a layout and review your widgets before loading them.
 
-[**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
+[**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/releases/latest/download/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/releases/latest/download/OrchidSuite.zip) | [Changelog](CHANGELOG.md) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
 
 ![Home in Orchid with network and hardware stats, music controls, volume mixer and clock](screenshots/home-orchid.png)
 
