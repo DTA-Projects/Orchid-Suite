@@ -1,7 +1,7 @@
 # Orchid Suite
 
 [![Latest release](https://img.shields.io/github/v/release/DTA-Projects/Orchid-Suite?color=bc477a)](https://github.com/DTA-Projects/Orchid-Suite/releases/latest)
-[![MIT license](https://img.shields.io/badge/license-MIT-467c76)](LICENSE)
+[![GPLv3 license](https://img.shields.io/badge/license-GPLv3-467c76)](LICENSE)
 [![Release downloads](https://img.shields.io/github/downloads/DTA-Projects/Orchid-Suite/total?color=526ca5)](https://github.com/DTA-Projects/Orchid-Suite/releases)
 
 Orchid Suite brings music controls, system stats, clocks and work tools to one Windows 11 monitor. Version 2.2 includes a welcome guide to help you choose a layout and review your widgets before loading them.
@@ -370,4 +370,10 @@ Run `python tests/test_downloads.py` to check package contents and control spaci
 
 ## License
 
-Orchid Suite is distributed under the [MIT License](LICENSE). A copy is included in each skin ZIP.
+Original software, including scripts, configuration files and code examples, is licensed under [GNU GPLv3](LICENSE) (`GPL-3.0-only`).
+
+Original documentation, including this README, guides and diagrams, is licensed under [CC BY-SA 4.0](LICENSE-DOCS). Credit [DTA-Projects](https://github.com/DTA-Projects/Orchid-Suite), link to the license, indicate changes and share adaptations under the same or a compatible license.
+
+The existing 2.2 downloads and custom installers retain their original terms. The source licenses above apply from this revision forward.
+
+Third-party materials retain their own terms. Earlier versions distributed under the [MIT license](https://github.com/DTA-Projects/Orchid-Suite/blob/540c3b0c5245b50feec86d4cae562047db9340b7/LICENSE) retain those terms.

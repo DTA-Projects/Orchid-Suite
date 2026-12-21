@@ -1,5 +1,6 @@
 """Run with python tests/test_downloads.py from the repository root."""
 import configparser
+import hashlib
 import io
 from pathlib import Path
 import struct
@@ -63,7 +64,12 @@ class Downloads(unittest.TestCase):
             self.assertEqual(set(package.namelist()), {"Skins/" + p for p in manual.namelist()} | {"RMSKIN.ini"})
             for p in manual.namelist():
                 self.assertTrue(p.startswith("OrchidSuite/"))
-                self.assertEqual(manual.read(p), Path(p).read_bytes())
+                # The published 2.2 archives pin the original MIT notice.
+                if p == "OrchidSuite/LICENSE" and manual.read(p) != Path(p).read_bytes():
+                    self.assertEqual(hashlib.sha256(manual.read(p)).hexdigest(),
+                                     "dc28d4fcddd786ec0842900009e03610636eac31449e32a41e5bd70d232d4b78")
+                else:
+                    self.assertEqual(manual.read(p), Path(p).read_bytes())
                 self.assertEqual(package.read("Skins/" + p), manual.read(p))
             options = parse(package.read("RMSKIN.ini"))["rmskin"]
             self.assertEqual(options["Version"], "2.2")
