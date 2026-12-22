@@ -1,6 +1,6 @@
 # Custom layouts
 
-These optional configurations reuse the widgets in [Orchid Suite](../README.md). Install Orchid Suite 2.2 first, then choose an add-on below. Back up your installation before applying Aligned Home. The standard release keeps its original dimensions.
+Install [Orchid Suite 2.2](../README.md#download-and-install) first. Choose Aligned Home to change the height of the Home widgets, or Studio for a separate five-panel row. Back up the installed skin before replacing files.
 
 [**Install OrchidSuite-AlignedHome-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Home-1080p/OrchidSuite-AlignedHome-1080p.rmskin) | [**Install OrchidSuite-Studio-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Studio-1080p/OrchidSuite-Studio-1080p.rmskin)
 

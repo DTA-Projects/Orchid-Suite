@@ -1,10 +1,6 @@
 # Orchid Suite
 
-[![Latest release](https://img.shields.io/github/v/release/DTA-Projects/Orchid-Suite?color=bc477a)](https://github.com/DTA-Projects/Orchid-Suite/releases/latest)
-[![GPLv3 license](https://img.shields.io/badge/license-GPLv3-467c76)](LICENSE)
-[![Release downloads](https://img.shields.io/github/downloads/DTA-Projects/Orchid-Suite/total?color=526ca5)](https://github.com/DTA-Projects/Orchid-Suite/releases)
-
-Orchid Suite brings music controls, system stats, clocks and work tools to one Windows 11 monitor. Version 2.2 includes a welcome guide to help you choose a layout and review your widgets before loading them.
+Orchid Suite is a Rainmeter dashboard for Windows 11. Choose Home for music and game audio, or Work if you want to keep three windows open above a strip of tools. You can preview the widgets before applying a layout.
 
 [**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Changelog](CHANGELOG.md) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
 
@@ -14,10 +10,15 @@ Orchid Suite brings music controls, system stats, clocks and work tools to one W
 
 ## Download and install
 
-1. Install [Rainmeter 5.0 or newer](https://www.rainmeter.net/changes-5.0/). Orchid Suite requires version 5.0 or later for editable settings fields and individual skin zoom. Leave **Force** off under the default zoom setting so individual skins can resize. [PowerToys](https://github.com/microsoft/PowerToys) is optional.
-2. Double-click the installer and leave **Load included skins** checked, then click **Install**. On a clean install, only the welcome guide opens. If you leave the box unchecked, load **OrchidSuite > Setup > Setup.ini** in Manage Rainmeter. For a manual installation, drag the single `OrchidSuite` folder inside the ZIP into `Documents\Rainmeter\Skins`, choose **Refresh all** and load **OrchidSuite > Setup > Setup.ini**. Avoid nesting the folder twice.
-3. Drag Setup fully onto the target display. Check its resolution and DPI. Choose a layout and click its review button, such as **Review Home layout**. You can switch layouts and toggle widgets without loading them. Leave taskbar and resolution on **Auto** to start. Review the [Home helpers](#entertainment-setup) before enabling Mixer or Hardware.
-4. Click **Apply layout**, wait for the zoom and dashboard position to appear, then close Setup. Right-click a widget and choose **Orchid Suite setup** to change placement later. Reapply after changing Windows taskbar settings, scaling or monitors.
+1. Install [Rainmeter 5.0 or later](https://www.rainmeter.net/changes-5.0/). Leave **Force** off in the default zoom settings so the widgets can resize independently. [PowerToys](https://github.com/microsoft/PowerToys) is optional.
+2. Open `OrchidSuite.rmskin`, leave **Load included skins** checked and click **Install**. On a new installation, you should see the welcome guide. The widgets appear after you apply a layout.
+3. Move the entire Setup window onto the monitor you want to use. Check the resolution and DPI. Leave taskbar and resolution on **Auto** for the first pass.
+4. Pick a layout and click its review button. For example, **Review Home layout** lets you turn widgets on or off before loading them. Check the [Home helper requirements](#entertainment-setup) before enabling Mixer or Hardware.
+5. Click **Apply layout**. Wait for the widgets to resize and move into place before closing Setup.
+
+If Setup doesn't open, load **OrchidSuite → Setup → Setup.ini** in Manage Rainmeter. For the manual ZIP, copy the single `OrchidSuite` folder into `Documents\Rainmeter\Skins` first, then choose **Refresh all**. Check for an extra nested `OrchidSuite` folder if it doesn't appear.
+
+After changing monitors, scaling or the taskbar, right-click a widget, choose **Orchid Suite setup** and reapply the layout.
 
 After you apply a layout, Setup opens directly to the layout controls. Click the **Orchid Suite** title in Setup to revisit the guide. Closing the guide before applying leaves the first-run step unfinished.
 
@@ -151,7 +152,17 @@ When updating just the shortcut buttons, copy both `@Resources\QuickLinks.lua` a
 
 ### Upgrade from earlier versions
 
-**From SideStageOrchid, SideStageOrchid4k or SideStageOrchidWork.** Back up the old folder outside Skins and unload its widgets. The new root is `OrchidSuite`, so Rainmeter cannot transfer your old values automatically. Install the new package, open **Settings dashboard > Open config** and copy matching personal values from your old `@Resources\Settings.inc` into the new template. Leave the new layout keys and theme include in place. If you had `ToolTipHidden=1` under `[Rainmeter]`, set `HideTooltips=1` under `[Variables]`. Save, refresh and apply your layout. Keep the [previous installers](https://github.com/DTA-Projects/Orchid-Suite/tree/cbbd0452328e86cd52a019011f4518cba74b0f93/downloads) for rollback if needed.
+**From SideStageOrchid, SideStageOrchid4k or SideStageOrchidWork**
+
+Rainmeter looks for a different root folder in this release, so it can't transfer your settings automatically.
+
+1. Back up your old folder outside Skins and unload the old widgets.
+2. Install the new package. Open **Settings dashboard → Open config**.
+3. Copy matching personal values from the old `@Resources\Settings.inc` into the new template. Keep the new layout keys and theme include.
+4. If you used `ToolTipHidden=1` under `[Rainmeter]`, set `HideTooltips=1` under `[Variables]`.
+5. Save, refresh and apply the layout.
+
+Keep the [previous installers](https://github.com/DTA-Projects/Orchid-Suite/tree/cbbd0452328e86cd52a019011f4518cba74b0f93/downloads) for rollback if needed.
 
 **Updating from 2.0.** Back up your settings, then run the new installer with **Backup skins** enabled. The old Compact choice opens as Compact Work and initially inherits your existing Clock and Desk choices. Click **Apply layout** to save these independently. Compact Home always uses the Home shortcuts, leaving both full Home strip choices intact. Review the [Home helpers](#entertainment-setup) before applying Compact Home, or disable Hardware and Mixer to skip them.
 

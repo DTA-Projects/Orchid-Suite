@@ -1,10 +1,10 @@
-# Studio • five panels in one row
+# Studio for 1080p
+
+Studio puts the player, mixer, system monitor, Desk and clock in a single 180 px row. It adds a separate launcher, so you can keep your current Home layout. The player includes cover art, playback controls, a seek bar and a 48-band visualizer. The mixer has five independent sliders.
+
+Install Rainmeter 5 and Orchid Suite 2.2 before adding this layout. Your existing settings carry over.
 
 [**Install OrchidSuite-Studio-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Studio-1080p/OrchidSuite-Studio-1080p.rmskin) | [Get the base suite](../../README.md#download-and-install)
-
-**Requires Orchid Suite 2.2 and Rainmeter 5.** This add-on merges into the installed suite and leaves your settings in place.
-
-Studio fits the Home player and mixer beside the Work system monitor, tabbed Desk and local clock. All five panels share the selected theme. The music panel keeps its cover art, transport buttons, click-to-seek timeline and 48-band output visualizer. The mixer keeps its five independent sliders.
 
 ## Install and switch
 
@@ -43,4 +43,7 @@ A 48 px bottom taskbar moves the row to Y = 852. Set both app heights to 852 in 
 
 ## Quick check
 
-Play a track, click the timeline and watch the spectrum. Scroll down over the timeline to rewind by 5% or up to advance by 5%. The current Windows media session must support seeking. Drag a mixer slider and check that the thumb follows the pointer. Switch Desk between Week, Quick links, Timer and Football. Start a timer, switch to Football and return to check that the countdown continued. Verify that Quick links uses your Home labels and destinations. Check that the clock stays clear of the weather text.
+- **Player**. Play a track that supports seeking. Check that the spectrum responds. Click the timeline, then scroll down to rewind 5% or up to advance 5%.
+- **Mixer**. Drag a slider and check that the thumb follows the pointer.
+- **Desk**. Start a timer, switch to Football and return to Timer. The countdown should have continued. Open Week and check that Quick links uses your Home labels and destinations.
+- **Clock**. Check that the time and weather don’t overlap.

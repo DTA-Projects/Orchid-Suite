@@ -1,10 +1,10 @@
-# Home 1080p • aligned clock and interactive playback
+# Aligned Home for 1080p
+
+Use this layout on a 1920 × 1080 display at 100% scaling with no space reserved for the taskbar. It lines up the clock with the player and mixer by replacing three files in the installed Home layout. Back up those files first.
+
+Install Rainmeter 5 and Orchid Suite 2.2 before adding this layout. Your existing settings carry over.
 
 [**Install OrchidSuite-AlignedHome-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Home-1080p/OrchidSuite-AlignedHome-1080p.rmskin) | [Get the base suite](../../README.md#download-and-install)
-
-**Requires Orchid Suite 2.2 and Rainmeter 5.** This add-on merges into the installed suite and leaves your settings in place.
-
-An optional overlay for Orchid Suite 2.2 on a 1920 × 1080 display at 100% scaling with no reserved taskbar. The three files under OrchidSuite replace the matching files in an existing installation. Keep this custom folder outside the main source skin so standard packages stay unchanged.
 
 ## Install
 
