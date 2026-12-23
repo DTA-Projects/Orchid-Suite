@@ -1,0 +1,16 @@
+[Variables]
+SuiteSettings=#@#Settings.inc
+SuiteText=250,242,249
+SuiteSoft=204,187,205
+SuiteAccent=255,137,195
+SuiteGold=255,187,136
+SuiteShine=239,148,216
+SuiteRose=255,146,177
+SuiteAlt=222,143,234
+SuiteDim=153,137,155
+SuiteTrack=67,53,69
+MixerApp1=spotify
+MixerApp2=discord
+MixerApp3=firefox
+GameApps=FalloutNV.exe,Minecraft.Windows.exe,javaw.exe,sniperelite4_dx11.exe,sniperelite4_dx12.exe,sniperelite4.exe
+AutoDetectGames=1

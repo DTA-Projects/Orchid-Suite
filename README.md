@@ -4,6 +4,10 @@ Orchid Suite is a Rainmeter dashboard for Windows 11. Choose Home for music and 
 
 [**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Changelog](CHANGELOG.md) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
 
+**Orchid 3.0 preview** · [3.0 Alpha 13 installer](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidLab-3.0.0-alpha.13.rmskin) · [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidLab-3.0.0-alpha.13.zip) · [Setup and known limits](preview/)
+
+The preview installs alongside 2.2 as `OrchidLab`. Use the stable downloads above for the Work layout.
+
 ![Home in Orchid with network and hardware stats, music controls, volume mixer and clock](screenshots/home-orchid.png)
 
 [Compare layouts and themes](#layouts-and-themes) · [Custom configurations](#custom-configurations) · [Settings guide](#settings-and-themes)
