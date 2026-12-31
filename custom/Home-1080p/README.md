@@ -4,7 +4,7 @@ Use this layout on a 1920 × 1080 display at 100% scaling with no space reserved
 
 Install Rainmeter 5 and Orchid Suite 2.2 before adding this layout. Your existing settings carry over.
 
-[**Install OrchidSuite-AlignedHome-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Home-1080p/OrchidSuite-AlignedHome-1080p.rmskin) | [Get the base suite](../../README.md#download-and-install)
+[**Install OrchidSuite-AlignedHome-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Home-1080p/OrchidSuite-AlignedHome-1080p.rmskin) | [Get the base suite](../../docs/stable/README.md#download-and-install)
 
 ## Install
 

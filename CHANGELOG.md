@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.0 Alpha 13 — Preview (OrchidLab)
+
+This is a separate preview package, not a stable replacement. See the [preview guide](preview/README.md) for requirements and installation.
+
+- Four independent Home widgets: Player, Mixer, Performance and Clock.
+- Alpha 13 updates the Clock, with local week/month views, forecast and timer; the Mixer is unchanged from Alpha 12.
+- Weather starts disabled; optional helper features and manual placement are documented in the preview guide.
+- Full layout automation, Work and dynamic album colors are outside this alpha. Live compatibility beyond the documented reference arrangement remains to be verified.
+
 ## 2.2.0 — Universal Dashboard
 
 Orchid Suite's first packaged GitHub release uses version **2.2** in the Rainmeter installer.
