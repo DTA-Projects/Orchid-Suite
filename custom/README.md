@@ -1,6 +1,6 @@
 # Custom layouts
 
-Install [Orchid Suite 2.2](../README.md#download-and-install) first. Choose Aligned Home to change the height of the Home widgets, or Studio for a separate five-panel row. Back up the installed skin before replacing files.
+Install [Orchid Suite 2.2](../docs/stable/README.md#download-and-install) first. Choose Aligned Home to change the height of the Home widgets, or Studio for a separate five-panel row. Back up the installed skin before replacing files.
 
 [**Install OrchidSuite-AlignedHome-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Home-1080p/OrchidSuite-AlignedHome-1080p.rmskin) | [**Install OrchidSuite-Studio-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Studio-1080p/OrchidSuite-Studio-1080p.rmskin)
 

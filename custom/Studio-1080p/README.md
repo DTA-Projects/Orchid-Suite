@@ -4,11 +4,11 @@ Studio puts the player, mixer, system monitor, Desk and clock in a single 180 px
 
 Install Rainmeter 5 and Orchid Suite 2.2 before adding this layout. Your existing settings carry over.
 
-[**Install OrchidSuite-Studio-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Studio-1080p/OrchidSuite-Studio-1080p.rmskin) | [Get the base suite](../../README.md#download-and-install)
+[**Install OrchidSuite-Studio-1080p.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/custom/Studio-1080p/OrchidSuite-Studio-1080p.rmskin) | [Get the base suite](../../docs/stable/README.md#download-and-install)
 
 ## Install and switch
 
-1. Install [Orchid Suite 2.2](../../README.md#download-and-install) and follow the [Home helper instructions](../../README.md#entertainment-setup) for Mixer and Hardware. Studio starts the existing Sensors.ps1 reader without loading the Hardware strip. CPU and GPU temperatures appear in °C alongside utilization. Enable monitoring in MSI Afterburner or HWiNFO Gadget. Missing readings and samples older than five seconds show `--`.
+1. Install [Orchid Suite 2.2](../../docs/stable/README.md#download-and-install) and follow the [Home helper instructions](../../docs/stable/troubleshooting.md#entertainment-setup) for Mixer and Hardware. Studio starts the existing Sensors.ps1 reader without loading the Hardware strip. CPU and GPU temperatures appear in °C alongside utilization. Enable monitoring in MSI Afterburner or HWiNFO Gadget. Missing readings and samples older than five seconds show `--`.
 2. Double-click the downloaded `.rmskin` and choose **Install**. This adds five Studio variants, a temperature script and a launcher. For manual installation, merge the adjacent `OrchidSuite` folder into your Rainmeter Skins directory instead.
 3. In Rainmeter, choose **Refresh all** and load **OrchidSuite → Setup → Studio.ini**. Move the launcher to the target display and click **Apply Studio**. Wait for the row position to appear, then unload the launcher. Applying replaces the active Orchid Suite dashboard on that display and moves any active suite widgets from other displays.
 4. Use the regular settings dashboard to edit **Home links** for all six Desk shortcuts, mixer apps, weather and theme. To switch back, load **Setup → Setup.ini**, choose a standard layout and click **Apply layout**. To remove Studio, switch back first and remove only the five Studio.ini variants, Setup/Studio.ini, Setup/Studio.lua and Work/System/StudioTemps.lua.
@@ -18,7 +18,7 @@ Install Rainmeter 5 and Orchid Suite 2.2 before adding this layout. Your existin
 - **Week** shows the current week with today highlighted.
 - **Quick links** uses the six labels and destinations from Home links.
 - **Timer** starts with your Home focus duration. Choose 5, 25 or 50 minutes to reset the countdown to a preset. Start, pause, resume or reset it at any time. Switching tabs keeps the timer running. Refreshing or unloading Desk resets it.
-- **Football** rotates through your [NFL and college favorites](../../README.md#choose-your-football-teams) every 10 seconds. The tab requests ESPN scoreboards every two minutes while open and shows upcoming kickoffs in local time. Set teams under Home controls and refresh the skin after changes.
+- **Football** rotates through your [NFL and college favorites](../../docs/stable/customization.md#choose-your-football-teams) every 10 seconds. The tab requests ESPN scoreboards every two minutes while open and shows upcoming kickoffs in local time. Set teams under Home controls and refresh the skin after changes.
 
 ## Placement
 

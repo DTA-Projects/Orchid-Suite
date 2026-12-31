@@ -16,14 +16,14 @@ This preview explores a simpler Orchid Home dashboard, with the personal *Orchid
 The wallpaper shown in the author's personal setup is not required. Start with the default appearance and customize it once the widgets are working.
 
 > [!IMPORTANT]
-> This is an alpha release. It is not the final 3.0 release and does not include Work, full layout automation or dynamic album colors. It installs alongside 2.2 in a separate `OrchidLab` folder. Keep [stable 2.2](../#download-and-install) installed if you rely on Work.
+> This is an alpha release. It is not the final 3.0 release and does not include Work, full layout automation or dynamic album colors. It installs alongside 2.2 in a separate `OrchidLab` folder. Keep [stable 2.2](../docs/stable/README.md) installed if you rely on Work.
 
 ## Requirements
 
 - Windows 11 and [Rainmeter 5](https://www.rainmeter.net/).
 - For the included arrangement command: a 1920 × 1080 display at 100% Windows scaling and Rainmeter zoom, without a taskbar occupying the layout area. Other displays can use manual placement.
 - For media controls: an application that publishes a Windows media session. Support for seeking depends on the application.
-- Optional: Windows PowerShell for the Mixer and additional hardware sensor reader; MSI Afterburner for supported temperature readings. Neither is needed to try the player, clock or default Windows performance counters.
+- Optional: the Mixer and additional hardware sensor reader require their local Windows PowerShell helpers. MSI Afterburner or supported HWiNFO Gadget data can supply additional readings. Neither optional helper is needed for the player, clock or default Windows performance counters.
 
 No weather configuration is required to get started.
 
@@ -81,7 +81,7 @@ Configure only the features you want after confirming the initial setup works.
 
 ### Performance
 
-The default widget uses Windows counters. For CPU and GPU temperatures, enable the appropriate monitoring in MSI Afterburner, then right-click Performance → **Enable Afterburner**. This starts an optional local PowerShell reader. Review the reader source before enabling it. Missing temperatures can appear as dashes; choose **Use Windows counters** to disable the reader again.
+The default widget uses Windows counters. For CPU and GPU temperatures, enable appropriate monitoring in MSI Afterburner, then right-click Performance → **Enable Afterburner**. The included reader can also try HWiNFO Gadget data when supported Afterburner readings are not available; mixed reader and Windows fallback sources may be indicated. This starts an optional local PowerShell reader. Review the reader source before enabling it. Missing temperatures can appear as dashes; choose **Use Windows counters** to disable the reader again.
 
 ### Clock
 
@@ -110,7 +110,7 @@ The timer supports a visual completion alert only. Refreshing or unloading Clock
 
 Before reporting an issue, check **Rainmeter → About → Log** for errors. Include the preview version, monitor resolution and scaling, affected widget and steps to reproduce. Remove personal paths, coordinates and private helper state before sharing logs or settings. Do not use Alpha 9; a startup hang was observed during testing.
 
-For additional controls, the reference layout coordinates and technical notes, see the [included README](OrchidLab/README.txt).
+For additional controls, exact reference layout coordinates and technical notes shipped with the alpha, see the [included release README](OrchidLab/README.txt). The online guide is the recommended starting path; the packaged README preserves alpha-specific technical and test notes. Package/model checks are not a substitute for live Windows and Rainmeter testing.
 
 ## Removal
 
@@ -120,4 +120,4 @@ Unload all four OrchidLab skins and allow ten seconds for local helpers to stop.
 
 This section is for contributors, not required for installation.
 
-With Python 3.10 or newer, run `python verify.py` from [`preview/OrchidLab`](OrchidLab/). It builds the installer and ZIP, checks the package contents and runs calendar, timer and weather model checks.
+With Python 3.10 or newer, run `python verify.py` from [`preview/OrchidLab`](OrchidLab/). It builds the installer and ZIP in the source directory, checks package contents and runs calendar, timer and weather model checks. Review the outputs before publishing; this command does not update the repository's public downloads automatically.
