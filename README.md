@@ -1,14 +1,26 @@
 # Orchid Suite
 
-Orchid Suite is a Rainmeter dashboard for Windows 11. Choose Home for music and game audio, or Work if you want to keep three windows open above a strip of tools. You can preview the widgets before applying a layout.
+Orchid Suite is a Windows 11 Rainmeter suite built around a distinctive desktop aesthetic, inspired by Opeth's *Orchid* and the author's personal wallpaper. It combines media controls and useful system information with an emphasis on a cohesive, uncluttered desktop.
 
-[**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Changelog](CHANGELOG.md) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
+You do not need the author's wallpaper or any prior Rainmeter experience to use the suite. The default design has its own identity, and you can personalize your desktop without needing to reproduce the author's setup.
 
-**Orchid 3.0 preview** · [3.0 Alpha 13 installer](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidLab-3.0.0-alpha.13.rmskin) · [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidLab-3.0.0-alpha.13.zip) · [Setup and known limits](preview/)
+## Choose a version
 
-The preview installs alongside 2.2 as `OrchidLab`. Use the stable downloads above for the Work layout.
+| Version | Recommended for | Get started |
+| --- | --- | --- |
+| **2.2 — Stable** | A complete dashboard with Home, Work and compact layouts | [Installation and setup](#download-and-install) |
+| **3.0 Alpha 13 — Preview** | Trying the simpler Home design and its four widgets; willing to test and report issues | [Preview guide](preview/) |
 
-![Home in Orchid with network and hardware stats, music controls, volume mixer and clock](screenshots/home-orchid.png)
+> [!NOTE]
+> The 3.0 preview is a work in progress, not a replacement for the stable release yet. It installs separately as `OrchidLab` and does not include the Work layout. New Rainmeter users who want the complete current feature set should start with 2.2.
+
+[Changelog](CHANGELOG.md) · [Preview source](preview/OrchidLab/) · [License](#license)
+
+## Stable 2.2 guide
+
+[**Install OrchidSuite.rmskin**](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.rmskin) | [Manual ZIP](https://github.com/DTA-Projects/Orchid-Suite/raw/refs/heads/main/downloads/OrchidSuite.zip) | [Upgrade from SideStage](#upgrade-from-earlier-versions)
+
+![Stable 2.2 Home in Orchid with network and hardware stats, music controls, volume mixer and clock](screenshots/home-orchid.png)
 
 [Compare layouts and themes](#layouts-and-themes) · [Custom configurations](#custom-configurations) · [Settings guide](#settings-and-themes)
 
@@ -54,7 +66,7 @@ After you apply a layout, Setup opens directly to the layout controls. Click the
 <details>
 <summary>Compare Home in Dark, Glacier and Ember</summary>
 
-The [Orchid preview](#orchid-suite) at the top shows the same layout. Switch themes in **Settings dashboard > General**.
+The first screenshot in the [stable 2.2 guide](#stable-22-guide) shows the same layout in Orchid. Switch themes in **Settings dashboard > General**.
 
 **Dark**
 
@@ -369,6 +381,16 @@ For a temporary test, open `about:debugging#/runtime/this-firefox`, choose **Loa
 ## Remove
 
 Back up settings, unload OrchidSuite skins in Rainmeter and remove the installed `OrchidSuite` folder. The Firefox theme and FancyZones layout are managed separately.
+
+## Documentation approach
+
+Orchid's guides follow the spirit of [ModdingLinked](https://vivanewvegas.moddinglinked.com/intro.html): explain the intended experience and requirements first, then guide the reader through a working setup before introducing optional customization.
+
+- Write for someone who has never installed a Rainmeter suite, without assuming they know its menu names or folder structure.
+- Keep required steps in order; label optional features clearly and state what they change.
+- Disclose external services, local scripts, permissions, known limitations and recovery steps where relevant.
+- Use screenshots to demonstrate real steps and results, not to replace instructions. Keep examples free of private information.
+- Keep stable instructions separate from preview instructions. Do not describe planned features as available.
 
 ## Add screenshots
 
